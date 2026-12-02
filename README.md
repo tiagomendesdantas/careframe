@@ -5,8 +5,8 @@
 The front door for organisations that take requests from the public: clinics and group practices,
 human services providers, and local service businesses.
 
-**[Live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagomendesdantas/careframe/main/demo/blueprint.json)** —
-opens a full WordPress site in your browser (nothing is installed; it takes about a minute to boot).
+**Live demos** — each opens a full WordPress site in your browser, signed in as admin (nothing is installed):
+[clinic](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagomendesdantas/careframe/main/demo/blueprint.json) · [human services](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagomendesdantas/careframe/main/demo/blueprint-human-services.json) · [local services](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/tiagomendesdantas/careframe/main/demo/blueprint-local-services.json)
 
 ![Clinic preset](demo/preset-clinic.jpg)
 
