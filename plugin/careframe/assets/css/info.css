@@ -1,0 +1,60 @@
+/* Contact details and hours */
+.fd-info {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.fd-info__list {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fd-info__list li {
+	display: flex;
+	gap: 0.8rem;
+	align-items: flex-start;
+}
+
+.fd-info__list .fd-icon {
+	margin-top: 0.2rem;
+	color: var(--fd-accent);
+}
+
+.fd-info__list strong {
+	display: block;
+	font-size: 0.85em;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+.fd-info__hours {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.fd-info__hours caption {
+	padding-bottom: 0.4rem;
+	text-align: left;
+	font-size: 0.85em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+.fd-info__hours th,
+.fd-info__hours td {
+	padding: 0.45rem 0;
+	border-bottom: 1px solid var(--fd-line);
+	text-align: left;
+	font-weight: 400;
+}
+
+.fd-info__hours td {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,615 @@
+{
+  "meta": {
+    "order": 30,
+    "name": "Local service business",
+    "sample": "Cedar Lark Appliance & Air",
+    "description": "For trades that work in people's homes: a technician directory people can filter by area, trade and brand, online booking for diagnostic visits, and a quote form that takes photos.",
+    "includes": [
+      "9 pages, including service areas and a quote request with photo upload",
+      "5 sample technicians, 7 services, 3 forms",
+      "Routing by service area, trade and property type",
+      "Online booking for 3 technicians; visit requests for the rest"
+    ]
+  },
+  "design": {
+    "tokens": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "ink": "#111418",
+      "muted": "#4b5563",
+      "line": "#d4d8de",
+      "accent": "#c2410c",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#fdeee4",
+      "highlight": "#ffd43b",
+      "radius": "4px"
+    },
+    "fonts": { "display": "archivo", "body": "work-sans" },
+    "art": "local-services",
+    "header_cta": { "label": "Book a visit", "page": "book" }
+  },
+  "notice": "No cooling or no heat? Call <a href=\"tel:+15125550163\">(512) 555-0163</a> before noon and we will try to get a technician to you the same day.",
+  "terminology": {
+    "provider_singular": "Technician",
+    "provider_plural": "Technicians",
+    "specialty_singular": "Trade",
+    "specialty_plural": "Trades",
+    "coverage_singular": "Brand serviced",
+    "coverage_plural": "Brands serviced",
+    "area_singular": "Service area",
+    "area_plural": "Service areas",
+    "audience_singular": "Property type",
+    "audience_plural": "Property types",
+    "service_singular": "Service",
+    "service_plural": "Services",
+    "accepting_yes": "Taking new jobs",
+    "accepting_waitlist": "Booking about a week out",
+    "accepting_no": "Not taking new jobs",
+    "accepting_filter": "Taking new jobs only",
+    "search_placeholder": "Name, trade or brand",
+    "book_cta": "Book a diagnostic visit",
+    "profile_cta": "View technician",
+    "request_cta": "Request a visit",
+    "directory_slug": "technicians",
+    "service_slug": "services"
+  },
+  "settings": {
+    "business_name": "Cedar Lark Appliance & Air",
+    "phone": "(512) 555-0163",
+    "email": "service@example.org",
+    "address": "2800 Sample Road, Unit B\nAustin, TX 78704",
+    "hours": {
+      "mon": "07:30-17:30",
+      "tue": "07:30-17:30",
+      "wed": "07:30-17:30",
+      "thu": "07:30-17:30",
+      "fri": "07:30-17:30",
+      "sat": "08:00-12:00",
+      "sun": ""
+    },
+    "booking_step": 30,
+    "booking_min_notice_hours": 4,
+    "booking_max_days": 21,
+    "booking_reminder_hours": 24
+  },
+  "roles": { "directory": "technicians", "book": "book", "contact": "contact" },
+  "terms": {
+    "specialty": ["Appliance repair", "Refrigeration", "Air conditioning", "Heating"],
+    "coverage": ["Whirlpool", "GE", "Samsung", "LG", "Bosch", "Carrier", "Trane", "Lennox", "Rheem"],
+    "area": ["Central Austin", "North Austin", "South Austin", "East Austin", "West Lake Hills", "Round Rock", "Pflugerville", "Cedar Park", "Georgetown", "Dripping Springs", "Kyle and Buda"],
+    "audience": ["House", "Apartment or condo", "Rental property", "Small business"]
+  },
+  "services": [
+    {
+      "key": "diagnostic-visit",
+      "title": "Diagnostic visit",
+      "excerpt": "A technician finds the fault and gives you a written price before any work starts.",
+      "content": "<p>A technician comes to the property, finds the fault and explains it in plain words. You get a written price for the repair before any work starts, and you decide whether to go ahead.</p><p>If you do, the $89 fee comes off the repair. Visits last about an hour.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "$89, credited to the repair",
+      "bookable": true,
+      "icon": "search"
+    },
+    {
+      "key": "appliance-repair",
+      "title": "Appliance repair",
+      "excerpt": "Washers, dryers, dishwashers, ovens, ranges and microwaves, repaired in your home.",
+      "content": "<p>Washers, dryers, dishwashers, ovens, ranges, cooktops and microwaves. Our vans carry the parts that fail most often, so many repairs are finished on the first visit.</p><p>When a part has to be ordered, we tell you how long it will take and book the return visit before we leave.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "Priced after diagnosis",
+      "bookable": false,
+      "icon": "tool"
+    },
+    {
+      "key": "refrigerator-repair",
+      "title": "Refrigerator and freezer repair",
+      "excerpt": "Refrigerators, freezers and ice makers, including built-in and French-door models.",
+      "content": "<p>Refrigerators, freezers and ice makers, including built-in and French-door models. If food is at risk, tell us when you book and we will try to come the same day.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "Priced after diagnosis",
+      "bookable": false,
+      "icon": "shield"
+    },
+    {
+      "key": "ac-repair",
+      "title": "Air conditioning repair",
+      "excerpt": "Central air, heat pumps and mini-splits. Most no-cooling calls are fixed in one visit.",
+      "content": "<p>Central air, heat pumps and mini-splits. Most no-cooling calls in an Austin summer come down to a failed capacitor, a frozen coil or a blocked drain line, and are fixed in one visit.</p><p>When a system is old and the repair is large, we price both the repair and a replacement, so you can compare.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "Priced after diagnosis",
+      "bookable": false,
+      "icon": "spark"
+    },
+    {
+      "key": "heating-repair",
+      "title": "Heating repair",
+      "excerpt": "Gas and electric furnaces and heat pumps, with the safety controls checked on every call.",
+      "content": "<p>Gas and electric furnaces and heat pumps. On every heating call we check the safety controls, not only the part that failed.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "Priced after diagnosis",
+      "bookable": false,
+      "icon": "home"
+    },
+    {
+      "key": "tune-up",
+      "title": "Seasonal tune-up",
+      "excerpt": "A yearly check before the season that matters: cooling in spring, heating in fall.",
+      "content": "<p>A yearly check before the season that matters: cooling in spring, heating in fall. We clean the coils and the drain line, check refrigerant pressure and electrical parts, and tell you about anything that looks close to failing.</p><p>Book a tune-up by phone or with a quote request.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "$129 per system",
+      "bookable": false,
+      "icon": "calendar"
+    },
+    {
+      "key": "replacement",
+      "title": "Replacement and installation",
+      "excerpt": "When repair is not worth it, a written quote for a replacement, installed and the old unit hauled away.",
+      "content": "<p>When repair is not worth it, we quote a replacement. For appliances, we deliver, install and haul the old unit away. For heating and cooling, we size the new system to the house rather than copying the old one.</p>",
+      "duration": 60,
+      "buffer": 30,
+      "price_note": "Free written quote",
+      "bookable": false,
+      "icon": "check"
+    }
+  ],
+  "providers": [
+    {
+      "key": "rosa-delgado",
+      "name": "Rosa Delgado",
+      "credentials": "",
+      "role": "Lead heating and air technician",
+      "languages": "English, Spanish",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": ["diagnostic-visit", "ac-repair", "heating-repair", "tune-up", "replacement"],
+      "hours": { "mon": "08:00-12:00, 13:00-17:00", "tue": "08:00-12:00, 13:00-17:00", "wed": "08:00-12:00, 13:00-17:00", "thu": "08:00-12:00, 13:00-17:00", "fri": "08:00-12:00, 13:00-17:00" },
+      "bio": "<p>Rosa has worked on Austin air conditioners for twelve summers. Long enough to know that most no-cooling calls in July are a failed capacitor or a clogged drain line, and that the rest need a careful look.</p><p>She explains what she finds with the panel open, so you can see it too.</p>",
+      "terms": {
+        "specialty": ["Air conditioning", "Heating"],
+        "coverage": ["Carrier", "Trane", "Lennox", "Rheem"],
+        "area": ["Central Austin", "South Austin", "East Austin", "West Lake Hills"],
+        "audience": ["House", "Apartment or condo", "Rental property"]
+      }
+    },
+    {
+      "key": "marcus-bell",
+      "name": "Marcus Bell",
+      "credentials": "",
+      "role": "Appliance technician",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": ["diagnostic-visit", "appliance-repair", "refrigerator-repair", "replacement"],
+      "hours": { "mon": "08:00-16:00", "tue": "08:00-16:00", "wed": "08:00-16:00", "thu": "08:00-16:00", "sat": "09:00-13:00" },
+      "bio": "<p>Marcus repairs washers, dryers, dishwashers, ovens and refrigerators. He carries the parts that fail most often on the brands we see every week, so many of his repairs are done on the first visit.</p><p>He works Saturday mornings, for people who cannot be home on weekdays.</p>",
+      "terms": {
+        "specialty": ["Appliance repair", "Refrigeration"],
+        "coverage": ["Whirlpool", "GE", "Samsung", "LG", "Bosch"],
+        "area": ["Central Austin", "North Austin", "Round Rock", "Pflugerville", "Cedar Park"],
+        "audience": ["House", "Apartment or condo"]
+      }
+    },
+    {
+      "key": "huong-tran",
+      "name": "Huong Tran",
+      "credentials": "",
+      "role": "Appliance and refrigeration technician",
+      "languages": "English, Vietnamese",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": ["diagnostic-visit", "refrigerator-repair", "appliance-repair"],
+      "hours": { "tue": "08:00-16:00", "wed": "08:00-16:00", "thu": "08:00-16:00", "fri": "08:00-16:00" },
+      "bio": "<p>Huong focuses on refrigerators, freezers and ice makers, including the built-in and French-door models some shops turn away. She also looks after the reach-in coolers in a few neighborhood restaurants.</p><p>On Tuesdays and Fridays she covers Kyle and Buda.</p>",
+      "terms": {
+        "specialty": ["Refrigeration", "Appliance repair"],
+        "coverage": ["Samsung", "LG", "GE", "Whirlpool"],
+        "area": ["Central Austin", "South Austin", "East Austin", "Kyle and Buda"],
+        "audience": ["House", "Apartment or condo", "Rental property", "Small business"]
+      }
+    },
+    {
+      "key": "dale-whitaker",
+      "name": "Dale Whitaker",
+      "credentials": "",
+      "role": "Heating and air technician, businesses and rentals",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "request",
+      "services": ["ac-repair", "heating-repair", "tune-up", "replacement"],
+      "hours": {},
+      "bio": "<p>Dale looks after rooftop units and split systems for small businesses, and for landlords with several properties. He schedules around opening hours and tenants.</p><p>After every visit he sends a short written report, so owners have a record of what was done and what to watch.</p>",
+      "terms": {
+        "specialty": ["Air conditioning", "Heating"],
+        "coverage": ["Carrier", "Trane", "Lennox", "Rheem"],
+        "area": ["North Austin", "Round Rock", "Pflugerville", "Cedar Park", "Georgetown", "Dripping Springs"],
+        "audience": ["Small business", "Rental property"]
+      }
+    },
+    {
+      "key": "sam-okonkwo",
+      "name": "Sam Okonkwo",
+      "credentials": "",
+      "role": "Appliance installer",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "waitlist",
+      "booking_mode": "request",
+      "services": ["replacement", "appliance-repair"],
+      "hours": {},
+      "bio": "<p>Sam handles replacements and installations: dishwashers, ranges, wall ovens and over-the-range microwaves. He measures first, checks the water and power connections, and takes the old unit away.</p><p>Installations are booked about a week out at the moment.</p>",
+      "terms": {
+        "specialty": ["Appliance repair"],
+        "coverage": ["Bosch", "GE", "Whirlpool"],
+        "area": ["Central Austin", "South Austin", "West Lake Hills", "Dripping Springs"],
+        "audience": ["House"]
+      }
+    }
+  ],
+  "forms": [
+    {
+      "key": "contact",
+      "title": "General question",
+      "schema": {
+        "fields": [
+          { "type": "note", "label": "Need a price for a new job?", "help": "The quote request is quicker. It takes photos, and a technician reads it." },
+          { "key": "name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "width": "half", "role": "name", "crm": true },
+          { "key": "email", "type": "email", "label": "Email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "phone", "type": "tel", "label": "Phone", "sensitive": false, "width": "half", "role": "phone", "crm": true },
+          { "key": "topic", "type": "select", "label": "What is this about?", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["Booking or rescheduling", "A recent repair", "Billing", "Warranty", "Something else"] },
+          { "key": "message", "type": "textarea", "label": "Message", "required": true, "sensitive": true }
+        ],
+        "settings": {
+          "submit_label": "Send message",
+          "success_title": "Message received",
+          "success_message": "We reply within one business day. For a same-day visit, call (512) 555-0163.",
+          "confirmation": true,
+          "crm": true,
+          "statuses": ["New", "Replied", "Closed"]
+        }
+      }
+    },
+    {
+      "key": "quote",
+      "title": "Quote request",
+      "schema": {
+        "fields": [
+          { "type": "step", "label": "The job" },
+          { "key": "trade", "type": "radio", "label": "What needs work?", "required": true, "sensitive": false, "crm": true, "options": ["An appliance", "A refrigerator or freezer", "Air conditioning", "Heating", "Not sure"] },
+          { "key": "appliance", "type": "select", "label": "Which appliance?", "required": true, "sensitive": false, "width": "half", "options": ["Washer", "Dryer", "Dishwasher", "Oven or range", "Cooktop", "Microwave", "Something else"], "show_if": { "field": "trade", "op": "is", "value": "An appliance" } },
+          { "key": "cooling_system", "type": "select", "label": "What kind of system?", "sensitive": false, "width": "half", "options": ["Central air", "Heat pump", "Mini-split", "Window or wall unit", "Not sure"], "show_if": { "field": "trade", "op": "is", "value": "Air conditioning" } },
+          { "key": "heating_system", "type": "select", "label": "What kind of system?", "sensitive": false, "width": "half", "options": ["Gas furnace", "Electric furnace", "Heat pump", "Not sure"], "show_if": { "field": "trade", "op": "is", "value": "Heating" } },
+          { "key": "job_type", "type": "radio", "label": "What are you looking for?", "required": true, "sensitive": false, "crm": true, "options": ["A repair", "A replacement", "A seasonal tune-up", "Not sure yet"] },
+          { "key": "brand", "type": "text", "label": "Brand", "sensitive": false, "width": "half" },
+          { "key": "model_number", "type": "text", "label": "Model number", "sensitive": false, "width": "half", "help": "Optional. Usually on a label inside the door, or on the side of the outdoor unit." },
+          { "key": "age", "type": "select", "label": "About how old is it?", "sensitive": false, "width": "half", "options": ["Under 5 years", "5 to 10 years", "Over 10 years", "Not sure"] },
+          { "key": "problem", "type": "textarea", "label": "What is happening?", "required": true, "sensitive": false, "help": "For example: \"Dryer runs but does not heat\" or \"AC blows warm air since Sunday\". Error codes help." },
+          { "key": "photos", "type": "file", "label": "Photos", "sensitive": false, "help": "Optional. The model label, the error code, or the problem itself. Up to 5 files." },
+
+          { "type": "step", "label": "Where and when" },
+          { "key": "address", "type": "text", "label": "Street address", "required": true, "sensitive": true },
+          { "key": "zip", "type": "text", "label": "ZIP code", "required": true, "sensitive": false, "width": "half", "crm": true },
+          { "key": "property_type", "type": "select", "label": "Property type", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["House", "Apartment or condo", "Rental property I own or manage", "Small business"] },
+          { "key": "tenant_access", "type": "radio", "label": "Can we contact the tenant directly to arrange access?", "sensitive": false, "options": ["Yes", "No, contact me"], "show_if": { "field": "property_type", "op": "is", "value": "Rental property I own or manage" } },
+          { "key": "days", "type": "checkboxes", "label": "Days that work", "sensitive": false, "options": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
+          { "key": "time_of_day", "type": "select", "label": "Time of day", "sensitive": false, "width": "half", "options": ["Morning", "Afternoon", "Either"] },
+          { "key": "access_notes", "type": "textarea", "label": "Access notes", "sensitive": true, "help": "Optional. Gate codes, parking, pets, anything the technician should know." },
+
+          { "type": "step", "label": "Your details" },
+          { "key": "name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "width": "half", "role": "name", "crm": true },
+          { "key": "email", "type": "email", "label": "Email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "phone", "type": "tel", "label": "Phone", "required": true, "sensitive": false, "width": "half", "role": "phone", "crm": true },
+          { "key": "contact_method", "type": "radio", "label": "Best way to reach you", "required": true, "sensitive": false, "options": ["Call", "Text", "Email"] }
+        ],
+        "settings": {
+          "submit_label": "Request a quote",
+          "success_title": "Thanks. We have your request.",
+          "success_message": "A technician will reply with a price or a couple of questions within one business day. If you have no cooling or heat in extreme weather, call (512) 555-0163.",
+          "confirmation": true,
+          "crm": true,
+          "statuses": ["New", "Quoted", "Waiting on customer", "Scheduled", "Won", "Lost"]
+        }
+      }
+    },
+    {
+      "key": "appointment-request",
+      "title": "Visit request",
+      "schema": {
+        "fields": [
+          { "key": "provider", "type": "text", "label": "Technician", "sensitive": false },
+          { "key": "name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "role": "name", "crm": true },
+          { "key": "email", "type": "email", "label": "Email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "phone", "type": "tel", "label": "Phone", "required": true, "sensitive": false, "width": "half", "role": "phone" },
+          { "key": "address", "type": "text", "label": "Street address", "required": true, "sensitive": true },
+          { "key": "job", "type": "textarea", "label": "What needs doing?", "required": true, "sensitive": false },
+          { "key": "days", "type": "checkboxes", "label": "Days that work", "sensitive": false, "options": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
+          { "key": "notes", "type": "textarea", "label": "Access notes", "sensitive": true, "help": "Optional. Gate codes, tenants, opening hours." }
+        ],
+        "settings": {
+          "submit_label": "Request a visit",
+          "success_title": "Request received",
+          "success_message": "We will call or text you to offer a time, usually within one business day.",
+          "confirmation": true,
+          "crm": true,
+          "statuses": ["New", "Offered a time", "Scheduled", "Closed"]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "steps": [
+      { "filter": "area", "question": "Where is the property?", "help": "If your town is not listed, choose \"Not sure, or not listed\" and we will tell you what we can do." },
+      { "filter": "specialty", "question": "What needs fixing?" },
+      { "filter": "audience", "question": "What kind of property is it?" }
+    ],
+    "rules": [
+      {
+        "label": "Main area, home",
+        "when": { "area": ["Central Austin", "North Austin", "South Austin", "East Austin", "West Lake Hills", "Round Rock", "Pflugerville", "Cedar Park"], "specialty": ["Appliance repair", "Refrigeration", "Air conditioning", "Heating"], "audience": ["House", "Apartment or condo"] },
+        "then": { "type": "url", "message": "We cover your area with no trip charge. Book a diagnostic visit online and pick a time that suits you.", "page": "book", "button": "Book a diagnostic visit", "providers": true }
+      },
+      {
+        "label": "Main area, rental or business",
+        "when": { "area": ["Central Austin", "North Austin", "South Austin", "East Austin", "West Lake Hills", "Round Rock", "Pflugerville", "Cedar Park"], "audience": ["Rental property", "Small business"] },
+        "then": { "type": "url", "message": "For rentals and businesses we arrange access with tenants or around your opening hours. Send a quote request and we will call to set a time.", "page": "quote", "button": "Request a quote", "providers": true }
+      },
+      {
+        "label": "Main area, not sure what is wrong",
+        "when": { "area": ["Central Austin", "North Austin", "South Austin", "East Austin", "West Lake Hills", "Round Rock", "Pflugerville", "Cedar Park"] },
+        "then": { "type": "providers", "message": "We cover your area with no trip charge. These technicians work there, and a diagnostic visit will find the fault.", "providers": true }
+      },
+      {
+        "label": "Extended area",
+        "when": { "area": ["Georgetown", "Dripping Springs", "Kyle and Buda"] },
+        "then": { "type": "message", "message": "We go to Georgetown, Dripping Springs, Kyle and Buda on Tuesdays and Fridays, with a $35 trip charge. Call the office and we will find you a time.", "url": "tel:+15125550163", "button": "Call (512) 555-0163", "providers": false }
+      }
+    ],
+    "fallback": { "message": "We may not reach that area. Call us and we will tell you straight away, and suggest someone closer if we cannot come.", "button": "Call (512) 555-0163", "url": "tel:+15125550163" }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "slug": "home",
+      "sections": [
+        {
+          "type": "hero",
+          "eyebrow": "Appliance repair, heating and air in Austin",
+          "heading": "Repairs priced before we start",
+          "text": "Cedar Lark repairs washers, refrigerators, ovens, air conditioners and furnaces across Austin and nearby towns. Book a diagnostic visit online, or send a few photos for a quote.",
+          "buttons": [
+            { "label": "Book a diagnostic visit", "page": "book" },
+            { "label": "Request a quote", "page": "quote" }
+          ],
+          "points": ["Same-week visits in most of Austin", "$89 diagnostic, credited to the repair", "90-day warranty on parts and labor"],
+          "art": "local-services"
+        },
+        {
+          "type": "router",
+          "tint": true,
+          "eyebrow": "Three questions",
+          "heading": "See who can come out",
+          "text": "Tell us where the property is, what needs fixing and what kind of property it is. We will show you the quickest way to book."
+        },
+        {
+          "type": "services",
+          "eyebrow": "What we fix",
+          "heading": "Services",
+          "text": "Household appliances, refrigeration, and heating and cooling. One company, one phone number.",
+          "count": 6,
+          "columns": 3,
+          "buttons": [{ "label": "All services", "page": "services", "style": "quiet" }]
+        },
+        {
+          "type": "providers",
+          "tint": true,
+          "eyebrow": "Our technicians",
+          "heading": "The people who come to your door",
+          "count": 4,
+          "columns": 4,
+          "buttons": [{ "label": "All technicians", "page": "technicians", "style": "quiet" }]
+        },
+        {
+          "type": "steps",
+          "eyebrow": "How a repair works",
+          "heading": "From booking to fixed",
+          "items": [
+            { "title": "Book a visit", "text": "Pick a technician and a time online. We text you when they are on the way." },
+            { "title": "Get a written price", "text": "The technician finds the fault and prices the repair before any work starts. You decide whether to go ahead." },
+            { "title": "Fixed, with a warranty", "text": "Most repairs are finished on the first visit. Parts and labor are covered for 90 days." }
+          ]
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Not sure what is wrong?",
+          "heading": "Send a photo and we will take a look",
+          "text": "A photo of the model label or the error code often tells us enough to quote, or to bring the right part.",
+          "buttons": [
+            { "label": "Request a quote", "page": "quote" },
+            { "label": "Call (512) 555-0163", "url": "tel:+15125550163", "style": "quiet" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "technicians",
+      "title": "Technicians",
+      "slug": "technicians",
+      "sections": [
+        {
+          "type": "directory",
+          "eyebrow": "Our technicians",
+          "heading": "Find a technician",
+          "text": "Filter by your area, the trade and the brand you need. Technicians with online booking show a calendar on their page."
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "slug": "our-services",
+      "sections": [
+        {
+          "type": "services",
+          "eyebrow": "What we fix",
+          "heading": "Services",
+          "text": "We repair most major brands of household appliances and heating and cooling systems. When a repair is not worth it, we say so.",
+          "count": 12,
+          "columns": 3
+        },
+        {
+          "type": "split",
+          "tint": true,
+          "heading": "What the diagnostic fee covers",
+          "text": "The $89 diagnostic visit covers the trip, the time to find the fault, and a written price for the repair. If you go ahead, the fee comes off the repair.",
+          "points": ["A written price before any work starts", "The fee is credited when you go ahead", "90-day warranty on parts and labor"],
+          "buttons": [{ "label": "Book a diagnostic visit", "page": "book" }]
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "title": "Book a diagnostic visit",
+      "slug": "book",
+      "sections": [
+        {
+          "type": "booking",
+          "tag": "h1",
+          "eyebrow": "Diagnostic visit",
+          "heading": "Book a diagnostic visit",
+          "text": "Choose a technician and a time. Visits last about an hour, and we text you when the technician is on the way."
+        },
+        {
+          "type": "notice",
+          "tone": "info",
+          "title": "Renting out, managing or running a business?",
+          "text": "Send a quote request instead, so we can arrange access with tenants or around your opening hours."
+        }
+      ]
+    },
+    {
+      "key": "quote",
+      "title": "Request a quote",
+      "slug": "quote",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "Free quote",
+          "heading": "Request a quote",
+          "text": "Tell us what is wrong and, if you can, add a photo. We reply within one business day.",
+          "form": "quote",
+          "aside": {
+            "heading": "What happens next",
+            "text": "A technician reads your request and replies with a price range or a couple of questions. A photo of the model label saves a lot of back-and-forth.\n\nYour address and access notes are stored encrypted, and our team sees them only after signing in."
+          }
+        }
+      ]
+    },
+    {
+      "key": "service-areas",
+      "title": "Service areas",
+      "slug": "service-areas",
+      "sections": [
+        {
+          "type": "prose",
+          "tag": "h1",
+          "eyebrow": "Where we work",
+          "heading": "Service areas",
+          "html": "<p>We send technicians across Austin and to a few nearby towns. In the main area there is no trip charge, and most visits happen the same week.</p><h2>Main area: no trip charge</h2><ul><li><strong>Central Austin</strong>: Downtown, Clarksville, Hyde Park, Mueller</li><li><strong>North Austin</strong>: Allandale, Crestview and north to the city line</li><li><strong>South Austin</strong>: Bouldin Creek, Travis Heights, Zilker and south</li><li><strong>East Austin</strong>: Holly, Govalle and east to US 183</li><li><strong>West Lake Hills</strong></li><li><strong>Round Rock, Pflugerville and Cedar Park</strong></li></ul><h2>Extended area: Tuesdays and Fridays</h2><p>Georgetown, Dripping Springs, Kyle and Buda. There is a $35 trip charge, and visits are booked by phone.</p><h2>Outside these areas</h2><p>Call us. If we cannot get to you, we will say so straight away and, where we can, suggest someone closer.</p>"
+        },
+        {
+          "type": "links",
+          "tint": true,
+          "heading": "Book for your area",
+          "items": [
+            { "label": "Main area: book a diagnostic visit online", "page": "book", "note": "No trip charge." },
+            { "label": "Extended area: call (512) 555-0163", "url": "tel:+15125550163", "note": "Tuesdays and Fridays, $35 trip charge." },
+            { "label": "Rental or business property: request a quote", "page": "quote", "note": "We arrange access with tenants, or around your opening hours." }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "title": "Questions",
+      "slug": "questions",
+      "sections": [
+        {
+          "type": "faq",
+          "eyebrow": "Common questions",
+          "heading": "Questions",
+          "items": [
+            { "q": "How much does a visit cost?", "a": "A diagnostic visit in our main area is $89, credited to the repair if you go ahead. Visits in the extended area add a $35 trip charge. Prices shown are sample figures for this demo." },
+            { "q": "Do you work on my brand?", "a": "We repair most major brands. We are an independent repair company, not a manufacturer's authorized service center, so repairs still covered by the manufacturer's warranty should go to them first." },
+            { "q": "Is there a warranty?", "a": "Yes. Parts and labor on our repairs are covered for 90 days. If the same problem comes back in that time, we come back at no charge." },
+            { "q": "Do you offer emergency service?", "a": "We do not run a 24-hour line. During business hours, call us and we will try to fit in urgent heating and cooling calls the same day. If you smell gas, leave the building and call 911 or your gas company from outside." },
+            { "q": "Do I need to be home?", "a": "Someone 18 or older needs to be there to let the technician in. For rental properties, we can arrange access with the tenant." },
+            { "q": "Should I repair or replace?", "a": "If the repair costs more than about half the price of a new unit, or the unit is near the end of its usual life, replacing it is often the better buy. The technician will tell you which way they would go, and why." }
+          ]
+        },
+        {
+          "type": "cta",
+          "heading": "Still have a question?",
+          "buttons": [
+            { "label": "Contact us", "page": "contact" },
+            { "label": "Call (512) 555-0163", "url": "tel:+15125550163", "style": "quiet" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "slug": "contact",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "Contact",
+          "heading": "Get in touch",
+          "text": "For bookings, billing and questions about a recent repair. For a new job, a quote request is quicker.",
+          "form": "contact",
+          "aside": { "heading": "Office", "info": true }
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "title": "Privacy",
+      "slug": "privacy",
+      "sections": [
+        {
+          "type": "prose",
+          "tag": "h1",
+          "heading": "Privacy",
+          "html": "<p><em>Sample text. Replace it with your own notice, reviewed by your counsel.</em></p><h2>What this website collects</h2><p>When you book a visit, request a quote or send a message, your answers are stored on this website. Street addresses, access notes and uploaded photos are encrypted before they are stored.</p><h2>How we use it</h2><p>To quote, schedule and carry out the work you asked for, and to contact you about it. Notification emails to our staff say that something arrived. They do not contain your answers.</p><h2>What this website does not do</h2><p>It loads no advertising or analytics trackers, and it does not share your visit with social networks.</p><h2>Your choices</h2><p>You can ask for a copy of what we hold about you from this website, or ask us to delete it, by contacting the office.</p>"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "primary": [
+      { "page": "technicians", "label": "Technicians" },
+      { "page": "services", "label": "Services" },
+      { "page": "service-areas", "label": "Service areas" },
+      { "page": "quote", "label": "Get a quote" },
+      { "page": "contact", "label": "Contact" }
+    ],
+    "footer": [
+      { "page": "book", "label": "Book a diagnostic visit" },
+      { "page": "quote", "label": "Request a quote" },
+      { "page": "faq", "label": "Questions" },
+      { "page": "privacy", "label": "Privacy" }
+    ]
+  }
+}

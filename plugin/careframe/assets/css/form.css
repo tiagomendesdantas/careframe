@@ -1,0 +1,125 @@
+/* Secure form */
+.fd-form__heading {
+	margin-bottom: 1.25rem;
+}
+
+.fd-form__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.1rem 1.25rem;
+}
+
+.fd-form__grid > * {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 40em) {
+	.fd-form__grid > .fd-field--half {
+		grid-column: span 1;
+	}
+}
+
+.fd-form__grid > [hidden] {
+	display: none;
+}
+
+.fd-form__section h3 {
+	padding-top: 0.75rem;
+	font-size: 1.15rem;
+}
+
+.fd-form__section.fd-notice strong + span {
+	display: block;
+}
+
+.fd-form__count {
+	font-size: 0.85em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+.fd .fd-form__step-title {
+	margin: 0.2rem 0 1.1rem;
+	font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+}
+
+.fd-form__step-title:focus {
+	outline: none;
+}
+
+.fd-choices {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.fd-choices legend {
+	padding: 0;
+}
+
+.fd-input--file {
+	padding: 0.5rem;
+	border-style: dashed;
+	cursor: pointer;
+}
+
+.fd-form__last {
+	display: grid;
+	gap: 0.9rem;
+	margin-top: 1.25rem;
+}
+
+.fd-form__last[hidden] {
+	display: none;
+}
+
+.fd-form__secure {
+	display: flex;
+	gap: 0.5rem;
+	align-items: flex-start;
+	font-size: 0.9em;
+	color: var(--fd-muted);
+}
+
+.fd-form__secure .fd-icon {
+	margin-top: 0.2em;
+	color: var(--fd-ok);
+}
+
+.fd-form__nav {
+	display: flex;
+	gap: 0.6rem;
+	justify-content: flex-end;
+	margin-top: 1.5rem;
+}
+
+.fd-form__errors {
+	margin-bottom: 1.25rem;
+	font-weight: 600;
+}
+
+.fd-form__errors[hidden],
+.fd-form__done[hidden],
+.fd-form[hidden] {
+	display: none;
+}
+
+.fd-form__done:focus,
+.fd-form__errors:focus {
+	outline: 3px solid var(--fd-focus);
+	outline-offset: 2px;
+}
+
+/* Honeypot: off-screen, not display:none, so simple bots still fill it. */
+.fd-hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}

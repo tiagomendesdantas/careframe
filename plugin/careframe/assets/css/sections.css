@@ -1,0 +1,460 @@
+/*
+ * Page sections created by presets.
+ * Each rule covers two shapes of the same section: the Elementor one (a container with the class,
+ * widgets inside) and the plain HTML one (section.fd-sec > .fd-sec__inner).
+ */
+
+:where(:root) {
+	--fd-highlight: #e9b872;
+	--fd-sec-width: 72.5rem;
+}
+
+/* Plain HTML shape */
+section.fd-sec {
+	padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.fd-sec__inner {
+	max-width: var(--fd-sec-width);
+	margin-inline: auto;
+}
+
+.fd-sec__inner > * + * {
+	margin-top: 1.75rem;
+}
+
+.fd-sec__head > * + *,
+.fd-sec__col > * + * {
+	margin-top: 1.1rem;
+}
+
+.fd-sec__cols {
+	display: grid;
+	gap: clamp(1.75rem, 4vw, 3rem);
+	align-items: center;
+}
+
+@media (min-width: 48em) {
+	.fd-sec__cols {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	}
+
+	.fd-sec__cols--form {
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+/* Shared look */
+.fd-sec--tint {
+	background: var(--fd-accent-soft);
+}
+
+.fd-eyebrow,
+.fd-eyebrow .elementor-heading-title {
+	margin: 0;
+	font-family: var(--fd-font-body);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	color: var(--fd-accent);
+}
+
+.fd-sec__title,
+.fd-sec__title .elementor-heading-title {
+	margin: 0;
+	font-family: var(--fd-font-display);
+	font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+	font-weight: 600;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	color: var(--fd-ink);
+	text-wrap: balance;
+}
+
+.fd-sec--hero .fd-sec__title,
+.fd-sec--hero .fd-sec__title .elementor-heading-title,
+.fd-sec--directory .fd-sec__title,
+.fd-sec--directory .fd-sec__title .elementor-heading-title {
+	font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+}
+
+.fd-lede,
+.fd-lede.elementor-widget-text-editor {
+	max-width: 40rem;
+	font-size: 1.15rem;
+	line-height: 1.6;
+	color: var(--fd-muted);
+}
+
+.fd-lede p {
+	margin: 0;
+}
+
+.fd-lede p + p {
+	margin-top: 0.8em;
+}
+
+.fd-sec--cta .fd-lede,
+.fd-sec--router .fd-lede {
+	max-width: 46rem;
+}
+
+/* Buttons: Elementor's button widget, restyled from the tokens */
+.fd-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.fd-button .elementor-button {
+	min-height: 48px;
+	padding: 0.85rem 1.45rem;
+	border: 1.5px solid var(--fd-accent);
+	border-radius: var(--fd-radius);
+	background: var(--fd-accent);
+	color: var(--fd-accent-ink);
+	fill: var(--fd-accent-ink);
+	font-family: var(--fd-font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.fd-button .elementor-button:hover,
+.fd-button .elementor-button:focus {
+	border-color: var(--fd-ink);
+	background: var(--fd-ink);
+	color: var(--fd-bg);
+}
+
+.fd-button--quiet .elementor-button {
+	border-color: var(--fd-ink);
+	background: transparent;
+	color: var(--fd-ink);
+}
+
+.fd-button .elementor-button:focus-visible {
+	outline: 3px solid var(--fd-focus);
+	outline-offset: 2px;
+}
+
+.fd-sec .fd-actions .fd-btn {
+	min-height: 48px;
+	padding: 0.85rem 1.45rem;
+}
+
+/* Reassurance points */
+.fd-points,
+.fd-points ul {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fd-points li {
+	position: relative;
+	padding-left: 1.9rem;
+	color: var(--fd-ink);
+}
+
+.fd-points li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.2em;
+	width: 1.2rem;
+	height: 1.2rem;
+	border-radius: 50%;
+	background: var(--fd-accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.fd-points li::after {
+	content: "";
+	position: absolute;
+	left: 0.4rem;
+	top: calc(0.2em + 0.28rem);
+	width: 0.38rem;
+	height: 0.62rem;
+	border: solid var(--fd-accent-ink);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.fd-sec__col--points .fd-points,
+.fd-sec__col--points .fd-points ul {
+	gap: 0;
+}
+
+.fd-sec__col--points .fd-points li {
+	padding-block: 0.9rem;
+	border-top: 1px solid var(--fd-line);
+	font-size: 1.05rem;
+}
+
+.fd-sec__col--points .fd-points li::before {
+	top: 1.1rem;
+}
+
+.fd-sec__col--points .fd-points li::after {
+	top: calc(1.1rem + 0.28rem);
+}
+
+/* Illustration */
+.fd-art {
+	line-height: 0;
+}
+
+.fd-art svg {
+	display: block;
+	width: 100%;
+	max-width: 30rem;
+	height: auto;
+	margin-inline: auto;
+}
+
+/* Steps */
+.fd-steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fd-step {
+	padding-top: 1.1rem;
+	border-top: 2px solid var(--fd-ink);
+}
+
+li.fd-step > * + * {
+	margin-top: 0.5rem;
+}
+
+.fd-step__num,
+.fd-step__num .elementor-heading-title {
+	margin: 0;
+	font-family: var(--fd-font-display);
+	font-size: 2rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--fd-accent);
+}
+
+li.fd-step .fd-step__num {
+	display: block;
+}
+
+.fd-step h3,
+.fd-step__title .elementor-heading-title {
+	margin: 0;
+	font-family: var(--fd-font-display);
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--fd-ink);
+}
+
+.fd-step p {
+	margin: 0;
+	color: var(--fd-muted);
+}
+
+/* Form section */
+.fd-sec__col--card {
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--fd-line);
+	border-radius: calc(var(--fd-radius) * 1.6);
+	background: var(--fd-surface);
+}
+
+.fd-sec__col--aside h3,
+.fd-aside__title .elementor-heading-title {
+	margin: 0;
+	font-family: var(--fd-font-display);
+	font-size: 1.3rem;
+	font-weight: 600;
+	color: var(--fd-ink);
+}
+
+.fd-sec__col--aside p {
+	color: var(--fd-muted);
+}
+
+.fd-sec__narrow {
+	max-width: 46rem;
+}
+
+div.fd-sec__narrow > * + * {
+	margin-top: 1.1rem;
+}
+
+.fd-sec--booking .fd-sec__narrow {
+	max-width: 52rem;
+}
+
+/* Long-form text */
+.fd-prose {
+	font-size: 1.075rem;
+	line-height: 1.7;
+	color: var(--fd-ink);
+}
+
+.fd-prose :where(h2, h3) {
+	margin: 1.8em 0 0.5em;
+	font-family: var(--fd-font-display);
+	line-height: 1.25;
+}
+
+.fd-prose :where(p, ul, ol) {
+	margin: 0 0 1em;
+}
+
+.fd-prose a {
+	color: var(--fd-accent);
+}
+
+/* Link lists */
+.fd-links,
+.fd-links ul {
+	display: grid;
+	gap: 0;
+	max-width: 46rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fd-links li {
+	display: grid;
+	gap: 0.15rem;
+	padding: 0.95rem 0;
+	border-top: 1px solid var(--fd-line);
+}
+
+.fd-links li:last-child {
+	border-bottom: 1px solid var(--fd-line);
+}
+
+.fd-links a {
+	font-weight: 600;
+	color: var(--fd-accent);
+	text-underline-offset: 0.18em;
+}
+
+.fd-links span {
+	color: var(--fd-muted);
+	font-size: 0.95em;
+}
+
+/* Questions */
+.fd-faq {
+	max-width: 48rem;
+	border-top: 1px solid var(--fd-line);
+}
+
+.fd-faq__item {
+	border-bottom: 1px solid var(--fd-line);
+}
+
+.fd-faq__item summary {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 56px;
+	padding: 0.9rem 0;
+	font-family: var(--fd-font-display);
+	font-size: 1.15rem;
+	font-weight: 600;
+	color: var(--fd-ink);
+	cursor: pointer;
+	list-style: none;
+}
+
+.fd-faq__item summary::-webkit-details-marker {
+	display: none;
+}
+
+.fd-faq__item summary .fd-icon {
+	transition: transform 0.15s ease;
+}
+
+.fd-faq__item[open] summary .fd-icon {
+	transform: rotate(90deg);
+}
+
+.fd-faq__answer {
+	max-width: 42rem;
+	padding: 0 0 1.2rem;
+	color: var(--fd-muted);
+}
+
+.fd-faq__answer p {
+	margin: 0 0 0.8em;
+}
+
+/* Closing call to action */
+.fd-sec--cta {
+	background: var(--fd-ink);
+}
+
+.fd-sec--cta .fd-sec__title,
+.fd-sec--cta .fd-sec__title .elementor-heading-title {
+	color: var(--fd-bg);
+}
+
+.fd-sec--cta .fd-lede,
+.fd-sec--cta .fd-lede.elementor-widget-text-editor {
+	color: var(--fd-bg);
+	opacity: 0.82;
+}
+
+.fd-sec--cta .fd-eyebrow,
+.fd-sec--cta .fd-eyebrow .elementor-heading-title {
+	color: var(--fd-highlight);
+}
+
+.fd-sec--cta .fd-button .elementor-button,
+.fd-sec--cta .fd-btn--primary {
+	border-color: var(--fd-highlight);
+	background: var(--fd-highlight);
+	color: var(--fd-ink);
+}
+
+.fd-sec--cta .fd-button--quiet .elementor-button,
+.fd-sec--cta .fd-btn--quiet {
+	border-color: var(--fd-bg);
+	background: transparent;
+	color: var(--fd-bg);
+}
+
+.fd-sec--cta .fd-button .elementor-button:hover,
+.fd-sec--cta .fd-btn:hover {
+	border-color: var(--fd-bg);
+	background: var(--fd-bg);
+	color: var(--fd-ink);
+}
+
+/* Notice strip */
+section.fd-sec--notice {
+	padding-block: 1.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fd-button .elementor-button,
+	.fd-faq__item summary .fd-icon {
+		transition: none;
+	}
+}

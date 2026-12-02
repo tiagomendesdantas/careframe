@@ -1,0 +1,30 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"permalink_structure": "/%postname%/",
+				"timezone_string": "America/New_York"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "elementor/elementor.php"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "careframe/careframe.php"
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "careframe-theme"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); if ( class_exists( 'Elementor\\\\App\\\\Modules\\\\Onboarding\\\\Onboarding_Entry' ) && method_exists( 'Elementor\\\\App\\\\Modules\\\\Onboarding\\\\Onboarding_Entry', 'clear_pending' ) ) { Elementor\\App\\Modules\\Onboarding\\Onboarding_Entry::clear_pending(); } update_option( 'elementor_onboarded', true ); try { $r = Careframe\\Presets\\Presets::apply( trim( (string) @file_get_contents( '/wordpress/wp-content/cf-preset.txt' ) ) ?: 'clinic' ); flush_rewrite_rules(); if ( is_wp_error( $r ) ) { throw new Exception( $r->get_error_message() ); } echo wp_json_encode( $r ); } catch ( \\Throwable $e ) { error_log( 'Careframe preset failed: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine() ); exit( 1 ); }"
+		}
+	]
+}

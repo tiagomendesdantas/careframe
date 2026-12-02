@@ -1,0 +1,877 @@
+{
+  "meta": {
+    "order": 20,
+    "name": "Human services agency",
+    "sample": "Sycamore Mill Community Supports",
+    "description": "For agencies that support people with developmental disabilities: an online application with secure uploads, a referral portal for coordinators and discharge planners with tracking statuses, and a page that separates state eligibility from applying to you.",
+    "includes": [
+      "10 pages, including a referral portal and a \"Where to begin\" page",
+      "8 sample programs, 8 services, 4 forms",
+      "Routing by county, funding status and who services are for",
+      "Introductory meetings booked online; program inquiries by request"
+    ]
+  },
+  "design": {
+    "tokens": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "ink": "#14213d",
+      "muted": "#4a5568",
+      "line": "#cfd6e0",
+      "accent": "#1b4f9c",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#e8eff9",
+      "highlight": "#f2a900",
+      "radius": "6px"
+    },
+    "fonts": { "display": "atkinson", "body": "atkinson" },
+    "art": "human-services",
+    "header_cta": { "label": "Send a referral", "page": "refer" }
+  },
+  "notice": "Already supported by us? Our on-call supervisor answers evenings, weekends and holidays at <a href=\"tel:+14105550158\">(410) 555-0158</a>.",
+  "terminology": {
+    "provider_singular": "Program",
+    "provider_plural": "Programs",
+    "specialty_singular": "Focus",
+    "specialty_plural": "Areas of focus",
+    "coverage_singular": "Funding",
+    "coverage_plural": "Funding accepted",
+    "area_singular": "County",
+    "area_plural": "Counties served",
+    "audience_singular": "Who it serves",
+    "audience_plural": "Who it serves",
+    "service_singular": "Service",
+    "service_plural": "Services",
+    "accepting_yes": "Openings available",
+    "accepting_waitlist": "Waitlist open",
+    "accepting_no": "No openings right now",
+    "accepting_filter": "Programs with openings only",
+    "search_placeholder": "Program, service or county",
+    "book_cta": "Book an introductory meeting",
+    "profile_cta": "View program",
+    "request_cta": "Ask about this program",
+    "directory_slug": "programs",
+    "service_slug": "services"
+  },
+  "settings": {
+    "business_name": "Sycamore Mill Community Supports",
+    "phone": "(410) 555-0157",
+    "email": "intake@example.org",
+    "address": "300 Sample Avenue, Suite 210\nColumbia, MD 21044",
+    "hours": {
+      "mon": "08:30-17:00",
+      "tue": "08:30-17:00",
+      "wed": "08:30-17:00",
+      "thu": "08:30-18:00",
+      "fri": "08:30-16:30",
+      "sat": "",
+      "sun": ""
+    },
+    "booking_step": 30,
+    "booking_min_notice_hours": 48,
+    "booking_max_days": 30,
+    "booking_reminder_hours": 24
+  },
+  "roles": { "directory": "programs", "book": "getting-started", "contact": "contact" },
+  "terms": {
+    "specialty": ["Aging and memory", "Autism", "Behavior support", "Communication support", "Complex medical needs", "Employment and volunteering", "Transition from school"],
+    "coverage": ["DDA funding approved", "DDA application in progress", "Not yet applied to DDA", "Private pay"],
+    "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"],
+    "audience": ["Adults", "Children and teens", "Young adults leaving school", "Older adults", "Moving from a hospital or facility"]
+  },
+  "services": [
+    {
+      "key": "community-living",
+      "title": "Community Living / Residential",
+      "excerpt": "A shared home with two or three housemates, and staff there when the person's plan says they should be.",
+      "content": "<p>People live in a shared home with two or three housemates. Staff are there when the person's plan says they should be, which in most of our homes means around the clock. Everyone has their own bedroom and a say in how the house runs: meals, routines, who visits.</p><p>We help with daily living, health appointments and medications, and with getting out to work, day activities and family.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "Funded through DDA",
+      "bookable": false,
+      "icon": "home"
+    },
+    {
+      "key": "personal-supports",
+      "title": "Personal Supports",
+      "excerpt": "One-to-one help at home and in the community, built around the person's own routine.",
+      "content": "<p>A support professional works one to one with the person, at home or out in the community. The time goes to what the person wants to learn or keep doing: cooking, shopping, taking the bus, staying in touch with friends.</p><p>Hours are set in the person's plan. Most people start with 10 to 20 hours a week.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "DDA funding or private pay",
+      "bookable": false,
+      "icon": "user"
+    },
+    {
+      "key": "respite",
+      "title": "Respite",
+      "excerpt": "Short breaks for families and caregivers, at home or overnight in our respite apartment.",
+      "content": "<p>Short breaks for the family or unpaid caregiver. A familiar staff member comes to your home for a few hours or a weekend, or the person stays overnight in our respite apartment in Columbia.</p><p>We meet the person before the first stay, so they are not spending it with a stranger.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "DDA funding or private pay",
+      "bookable": false,
+      "icon": "clock"
+    },
+    {
+      "key": "community-development",
+      "title": "Community Development Services",
+      "excerpt": "Weekdays out in the community in small groups: volunteering, classes, exercise and errands.",
+      "content": "<p>Small groups spend the weekday out in the community, with a staff member alongside. People volunteer, take classes, exercise and run errands. Each person's week is built around what they want to try.</p><p>We pick people up from home and bring them back.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "Funded through DDA",
+      "bookable": false,
+      "icon": "users"
+    },
+    {
+      "key": "supported-living",
+      "title": "Supported Living",
+      "excerpt": "Support for adults who live in their own apartment, with their own name on the lease.",
+      "content": "<p>For adults who want to live in their own apartment, with their name on the lease. Staff visit or stay for set hours to help with the hard parts of living alone: budgets, cooking, appointments, neighbors.</p><p>Support hours change as the person's confidence does.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "DDA funding or private pay",
+      "bookable": false,
+      "icon": "pin"
+    },
+    {
+      "key": "transportation",
+      "title": "Transportation",
+      "excerpt": "Rides to work, day activities and appointments, in accessible vans when needed.",
+      "content": "<p>Rides to work, day activities, appointments and family visits, in vans with wheelchair lifts where needed. Our drivers are part of the staff and know the people they drive.</p><p>Transportation is arranged as part of another service, not on its own.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "Part of the person's plan",
+      "bookable": false,
+      "icon": "bus"
+    },
+    {
+      "key": "nursing-supports",
+      "title": "Nursing Supports",
+      "excerpt": "Registered nurses who train staff, oversee medications and work with the person's doctors.",
+      "content": "<p>Our registered nurses review health needs, write the health parts of the support plan, and train and oversee the staff who give medications. They also go along to medical appointments when a second set of ears helps.</p><p>Nursing is arranged alongside another of our services.</p>",
+      "duration": 60,
+      "buffer": 0,
+      "price_note": "Funded through DDA",
+      "bookable": false,
+      "icon": "heart"
+    },
+    {
+      "key": "introductory-meeting",
+      "title": "Introductory meeting",
+      "excerpt": "Thirty minutes with our intake team to talk through your options. No paperwork needed.",
+      "content": "<p>A 30-minute meeting with a member of our intake team, by video or at our Columbia office. We ask what the person wants their week to look like, explain how funding works with our services, and tell you honestly whether we have space.</p><p>You do not need to bring records or fill anything in first.</p>",
+      "duration": 30,
+      "buffer": 15,
+      "price_note": "No charge",
+      "bookable": true,
+      "icon": "chat"
+    }
+  ],
+  "providers": [
+    {
+      "key": "intake-team",
+      "name": "Intake and Family Support Team",
+      "credentials": "",
+      "role": "Introductory meetings for individuals, families and coordinators",
+      "location": "Columbia office or by video",
+      "languages": "English, Spanish",
+      "modes": ["online", "in_person"],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": ["introductory-meeting"],
+      "hours": { "mon": "09:00-12:00, 13:00-16:00", "tue": "09:00-12:00, 13:00-16:00", "wed": "09:00-12:00", "thu": "12:00-18:00", "fri": "09:00-12:00" },
+      "bio": "<p>Start here if you are not sure which program fits. A member of our intake team meets with you for 30 minutes, by video or at our Columbia office. We talk about what the person wants, how funding works with our services, and whether we have space.</p><p>Thursday meetings run until 6 p.m. for families who work during the day.</p>",
+      "terms": {
+        "specialty": [],
+        "coverage": ["DDA funding approved", "DDA application in progress", "Not yet applied to DDA", "Private pay"],
+        "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"],
+        "audience": ["Adults", "Children and teens", "Young adults leaving school", "Older adults", "Moving from a hospital or facility"]
+      }
+    },
+    {
+      "key": "willow-street-homes",
+      "name": "Willow Street Homes",
+      "credentials": "",
+      "role": "Community Living / Residential · 3 homes",
+      "location": "Ellicott City and Columbia",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "waitlist",
+      "booking_mode": "request",
+      "services": ["community-living", "nursing-supports", "transportation"],
+      "hours": {},
+      "bio": "<p>Three single-family homes on quiet streets, each shared by three or four adults. Everyone has their own bedroom, and two of the homes have a bedroom and bathroom on the ground floor.</p><p>Staff are awake overnight, and one of our nurses visits each home every week. There is a waitlist for the ground-floor bedrooms; ask us where you would be on it.</p>",
+      "terms": {
+        "specialty": ["Complex medical needs", "Autism"],
+        "coverage": ["DDA funding approved"],
+        "area": ["Howard County"],
+        "audience": ["Adults", "Moving from a hospital or facility"]
+      }
+    },
+    {
+      "key": "patapsco-supported-living",
+      "name": "Patapsco Supported Living",
+      "credentials": "",
+      "role": "Supported Living · own apartments",
+      "location": "Baltimore County and Baltimore City",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "request",
+      "services": ["supported-living", "personal-supports", "transportation"],
+      "hours": {},
+      "bio": "<p>For adults who want their own apartment, with their name on the lease. Staff help with the parts of living alone that are hard: budgets, cooking, appointments, getting along with neighbors.</p><p>Support hours are set in the person's plan and change as the person does. Most of the people we support here live in Catonsville, Towson and Parkville.</p>",
+      "terms": {
+        "specialty": ["Employment and volunteering", "Autism"],
+        "coverage": ["DDA funding approved", "Private pay"],
+        "area": ["Baltimore County", "Baltimore City"],
+        "audience": ["Adults", "Moving from a hospital or facility"]
+      }
+    },
+    {
+      "key": "personal-supports-team",
+      "name": "Personal Supports Team",
+      "credentials": "",
+      "role": "One-to-one support at home and in the community",
+      "languages": "English, Spanish, ASL",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "request",
+      "services": ["personal-supports", "transportation"],
+      "hours": {},
+      "bio": "<p>A trained support professional works with the person at home and out in the community: shopping, cooking, getting to the gym or the library, learning a bus route. Most people start with 10 to 20 hours a week.</p><p>We match staff and person on interests, language and schedule. We do not change someone's staff without telling them first.</p>",
+      "terms": {
+        "specialty": ["Autism", "Behavior support", "Communication support", "Transition from school"],
+        "coverage": ["DDA funding approved", "Private pay"],
+        "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Howard County"],
+        "audience": ["Children and teens", "Young adults leaving school", "Adults"]
+      }
+    },
+    {
+      "key": "family-respite",
+      "name": "Family Respite",
+      "credentials": "",
+      "role": "In-home respite and an overnight respite apartment",
+      "location": "In your home, or our apartment in Columbia",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "request",
+      "services": ["respite"],
+      "hours": {},
+      "bio": "<p>Short breaks for families and unpaid caregivers. A familiar staff member comes to your home for a few hours or a weekend, or the person stays in our respite apartment in Columbia, which has two bedrooms and a roll-in shower.</p><p>Ask for weekends at least three weeks ahead. School holidays fill quickly.</p>",
+      "terms": {
+        "specialty": ["Behavior support", "Complex medical needs"],
+        "coverage": ["DDA funding approved", "Private pay"],
+        "area": ["Anne Arundel County", "Baltimore County", "Carroll County", "Howard County"],
+        "audience": ["Children and teens", "Young adults leaving school", "Adults"]
+      }
+    },
+    {
+      "key": "severn-community-days",
+      "name": "Severn Community Days",
+      "credentials": "",
+      "role": "Community Development Services · weekdays, small groups",
+      "location": "Glen Burnie, with pickup from home",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "request",
+      "services": ["community-development", "transportation"],
+      "hours": {},
+      "bio": "<p>Groups of two to four people, each with a staff member, spend the weekday out in the community: volunteering at a food pantry, classes at the community college, swimming, the library. Each person's week is built around what they want to try.</p><p>Many people join us in the year they leave school, while they work out what comes next.</p>",
+      "terms": {
+        "specialty": ["Employment and volunteering", "Transition from school", "Autism"],
+        "coverage": ["DDA funding approved"],
+        "area": ["Anne Arundel County", "Baltimore City", "Baltimore County"],
+        "audience": ["Young adults leaving school", "Adults"]
+      }
+    },
+    {
+      "key": "nursing-supports-team",
+      "name": "Nursing Supports Team",
+      "credentials": "",
+      "role": "Registered nurses working alongside our other programs",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "yes",
+      "booking_mode": "none",
+      "services": ["nursing-supports"],
+      "hours": {},
+      "bio": "<p>Our registered nurses train and oversee the staff who give medications, review each person's health plan, and coordinate with doctors and pharmacies. When a move from a hospital is planned, a nurse is part of it from the first meeting.</p><p>Nursing is arranged through another of our programs. Ask our intake team about it.</p>",
+      "terms": {
+        "specialty": ["Complex medical needs", "Aging and memory"],
+        "coverage": ["DDA funding approved"],
+        "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"],
+        "audience": ["Adults", "Older adults", "Moving from a hospital or facility"]
+      }
+    },
+    {
+      "key": "deer-creek-house",
+      "name": "Deer Creek House",
+      "credentials": "",
+      "role": "Community Living / Residential · one home for four adults",
+      "location": "Bel Air",
+      "languages": "English",
+      "modes": ["in_person"],
+      "accepting": "no",
+      "booking_mode": "none",
+      "services": ["community-living", "nursing-supports", "transportation"],
+      "hours": {},
+      "bio": "<p>A one-story house in Bel Air for four adults who are getting older and want a quieter pace: later mornings, more time at home, and staff trained in dementia care.</p><p>The house is full, and we are not keeping a waitlist for it right now. Our intake team can tell you about other homes.</p>",
+      "terms": {
+        "specialty": ["Aging and memory", "Complex medical needs"],
+        "coverage": ["DDA funding approved"],
+        "area": ["Harford County"],
+        "audience": ["Older adults"]
+      }
+    }
+  ],
+  "forms": [
+    {
+      "key": "contact",
+      "title": "General question",
+      "schema": {
+        "fields": [
+          { "type": "note", "label": "Please leave out personal health or disability details", "help": "This form is for general questions. To apply for services or refer someone, use the application or the referral portal, which keep personal details encrypted." },
+          { "key": "name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "width": "half", "role": "name", "crm": true },
+          { "key": "email", "type": "email", "label": "Email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "phone", "type": "tel", "label": "Phone", "sensitive": false, "width": "half", "role": "phone", "crm": true },
+          { "key": "topic", "type": "select", "label": "What is this about?", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["Our services", "Applying or referrals", "Jobs", "Partnerships and volunteering", "Something else"] },
+          { "key": "message", "type": "textarea", "label": "Message", "required": true, "sensitive": true, "help": "General questions only, please." }
+        ],
+        "settings": {
+          "submit_label": "Send message",
+          "success_title": "Message received",
+          "success_message": "We reply within one business day. If you need us sooner, call (410) 555-0157 during office hours.",
+          "confirmation": true,
+          "crm": true,
+          "statuses": ["New", "Replied", "Closed"]
+        }
+      }
+    },
+    {
+      "key": "apply",
+      "title": "Application for services",
+      "schema": {
+        "fields": [
+          { "type": "step", "label": "About you" },
+          { "key": "requester_type", "type": "radio", "label": "Who is filling in this application?", "required": true, "sensitive": false, "crm": true, "options": ["I am applying for myself", "Family member or guardian", "Coordinator of Community Services (CCS)", "Other professional"] },
+          { "type": "note", "label": "Referring someone on your caseload?", "help": "The referral portal asks for the details our intake team needs from a coordinator, and we reply to you directly. You can still use this form if you prefer.", "show_if": { "field": "requester_type", "op": "is", "value": "Coordinator of Community Services (CCS)" } },
+          { "key": "name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "width": "half", "role": "name", "crm": true },
+          { "key": "email", "type": "email", "label": "Email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "phone", "type": "tel", "label": "Phone", "required": true, "sensitive": false, "width": "half", "role": "phone", "crm": true },
+          { "key": "relationship", "type": "text", "label": "Your relationship to the person", "sensitive": false, "width": "half", "help": "For example: mother, brother, legal guardian.", "show_if": { "field": "requester_type", "op": "is", "value": "Family member or guardian" } },
+          { "key": "ccs_agency", "type": "text", "label": "Your coordination agency", "sensitive": false, "width": "half", "show_if": { "field": "requester_type", "op": "is", "value": "Coordinator of Community Services (CCS)" } },
+          { "key": "organization", "type": "text", "label": "Your organization and role", "sensitive": false, "width": "half", "show_if": { "field": "requester_type", "op": "is", "value": "Other professional" } },
+
+          { "type": "step", "label": "About the person" },
+          { "key": "person_name", "type": "text", "label": "Name of the person who would receive services", "required": true, "sensitive": true, "width": "half", "show_if": { "field": "requester_type", "op": "is_not", "value": "I am applying for myself" } },
+          { "key": "date_of_birth", "type": "date", "label": "Date of birth of the person applying", "required": true, "sensitive": true, "width": "half" },
+          { "key": "county", "type": "select", "label": "County where the person lives, or plans to live", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County", "Another Maryland county", "Outside Maryland"] },
+          { "key": "language", "type": "text", "label": "Preferred language", "sensitive": false, "width": "half", "help": "Including sign language, if the person uses it." },
+          { "type": "note", "label": "", "help": "We provide services in six central Maryland counties. Send the application anyway. If we cannot serve the person, we will tell you within a week and suggest who to ask.", "show_if": { "field": "county", "op": "is", "value": "Another Maryland county" } },
+          { "type": "note", "label": "", "help": "Our services are for people who live in Maryland. If the person is moving here, tell us when in the last step.", "show_if": { "field": "county", "op": "is", "value": "Outside Maryland" } },
+          { "key": "has_guardian", "type": "radio", "label": "Does the person applying have a legal guardian?", "required": true, "sensitive": true, "options": ["Yes", "No", "Guardianship is in progress", "Not sure"] },
+          { "key": "guardian_name", "type": "text", "label": "Guardian's name", "sensitive": true, "width": "half", "help": "Skip this if you are the guardian.", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+          { "key": "guardian_phone", "type": "tel", "label": "Guardian's phone", "sensitive": true, "width": "half", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+          { "key": "guardianship_papers", "type": "file", "label": "Guardianship papers", "sensitive": true, "help": "Optional. You can also bring them to the intake meeting.", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+
+          { "type": "step", "label": "Funding" },
+          { "key": "dda_status", "type": "radio", "label": "Is the person eligible for DDA services and funding?", "required": true, "sensitive": true, "help": "DDA is the Maryland Developmental Disabilities Administration.", "options": ["Yes", "No", "Applied", "Not sure"] },
+          { "type": "note", "label": "You can still apply to us", "help": "Most of our services are paid for through DDA, so we suggest starting the state's application too. The state's application and eligibility information is at health.maryland.gov/dda.", "show_if": { "field": "dda_status", "op": "is", "value": "No" } },
+          { "key": "ccs_name", "type": "text", "label": "Coordinator of Community Services (CCS), if one is assigned", "sensitive": true, "width": "half", "help": "Name and agency. Skip this if you are the CCS.", "show_if": { "field": "dda_status", "op": "is", "value": "Yes" } },
+          { "key": "ccs_contact", "type": "text", "label": "CCS phone or email", "sensitive": true, "width": "half", "show_if": { "field": "dda_status", "op": "is", "value": "Yes" } },
+          { "key": "private_pay", "type": "radio", "label": "Are you open to paying privately for some services, such as respite?", "sensitive": true, "options": ["Yes", "No", "I would like to talk about it"] },
+
+          { "type": "step", "label": "Services" },
+          { "key": "requested_services", "type": "checkboxes", "label": "Which services are you applying for?", "required": true, "sensitive": true, "help": "Choose all that apply. \"Not sure yet\" is a fine answer.", "options": ["Community Living / Residential", "Personal Supports", "Respite", "Community Development Services", "Supported Living", "Transportation", "Nursing Supports", "Not sure yet"] },
+          { "key": "living_now", "type": "select", "label": "Where does the person live now?", "sensitive": true, "width": "half", "options": ["With family", "In their own home", "In another provider's home", "In a hospital or facility", "Somewhere else"], "show_if": { "field": "requested_services", "op": "is", "value": "Community Living / Residential" } },
+          { "key": "move_timing", "type": "select", "label": "When would they like to move?", "sensitive": false, "width": "half", "options": ["Within 3 months", "3 to 6 months", "6 to 12 months", "Not sure yet"], "show_if": { "field": "requested_services", "op": "is", "value": "Community Living / Residential" } },
+          { "key": "support_hours", "type": "select", "label": "About how many hours of personal support a week?", "sensitive": true, "width": "half", "options": ["Under 10", "10 to 20", "20 to 40", "More than 40", "Not sure"], "show_if": { "field": "requested_services", "op": "is", "value": "Personal Supports" } },
+          { "key": "support_where", "type": "checkboxes", "label": "Where would that support happen?", "sensitive": false, "options": ["At home", "Out in the community", "At work or while volunteering"], "show_if": { "field": "requested_services", "op": "is", "value": "Personal Supports" } },
+          { "key": "respite_type", "type": "radio", "label": "What kind of respite would help?", "sensitive": false, "options": ["A few hours at home", "Overnight or a weekend at home", "Overnight in our respite apartment", "Not sure"], "show_if": { "field": "requested_services", "op": "is", "value": "Respite" } },
+          { "key": "respite_often", "type": "select", "label": "How often?", "sensitive": false, "width": "half", "options": ["A few times a year", "About once a month", "Every week", "Not sure"], "show_if": { "field": "requested_services", "op": "is", "value": "Respite" } },
+          { "key": "community_interests", "type": "textarea", "label": "What would the person like to do during the week?", "sensitive": true, "help": "Interests, favorite places, volunteering, classes, work.", "show_if": { "field": "requested_services", "op": "is", "value": "Community Development Services" } },
+          { "key": "own_lease", "type": "radio", "label": "Does the person have their own apartment, or one in mind?", "sensitive": false, "options": ["Yes, they already live there", "One in mind", "Not yet"], "show_if": { "field": "requested_services", "op": "is", "value": "Supported Living" } },
+          { "key": "transport_needs", "type": "checkboxes", "label": "What does the person need when traveling?", "sensitive": true, "options": ["A wheelchair-accessible vehicle", "Help getting in and out of the vehicle", "Someone to ride along", "Help learning to use the bus", "None of these"], "show_if": { "field": "requested_services", "op": "is", "value": "Transportation" } },
+          { "key": "nursing_needs", "type": "textarea", "label": "Which health tasks does the person need help with?", "sensitive": true, "help": "For example: medications, tube feeding, seizure monitoring, diabetes care. Our nurse will follow up.", "show_if": { "field": "requested_services", "op": "is", "value": "Nursing Supports" } },
+          { "key": "start_when", "type": "select", "label": "When would you like services to start?", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["As soon as possible", "Within 3 months", "3 to 6 months", "Not sure yet"] },
+
+          { "type": "step", "label": "Support needs and documents" },
+          { "key": "support_needs", "type": "textarea", "label": "Tell us about the support the person needs day to day", "sensitive": true, "help": "Communication, mobility, personal care, health, behavior. A few sentences is enough. We will talk more at the meeting." },
+          { "key": "plan_for", "type": "checkboxes", "label": "Is there anything we should plan for?", "sensitive": true, "options": ["Uses a wheelchair or walker", "Uses sign language or a communication device", "Needs an interpreter", "Needs help taking medications", "Has a behavior support plan", "None of these"] },
+          { "key": "documents", "type": "file", "label": "Documents", "sensitive": true, "help": "Optional. Useful to have: the DDA eligibility letter, the person's current plan, recent assessments. Up to 5 files." },
+
+          { "type": "step", "label": "How to reach you" },
+          { "key": "contact_method", "type": "radio", "label": "Best way to reach you", "required": true, "sensitive": false, "options": ["Phone call", "Text message", "Email"] },
+          { "key": "voicemail_ok", "type": "checkbox", "label": "It is fine to leave a voicemail that mentions Sycamore Mill by name", "sensitive": false },
+          { "key": "best_time", "type": "select", "label": "Best time of day", "sensitive": false, "width": "half", "options": ["Morning", "Afternoon", "Early evening", "Any time"] },
+          { "key": "anything_else", "type": "textarea", "label": "Anything else we should know?", "sensitive": true, "help": "Optional." }
+        ],
+        "settings": {
+          "submit_label": "Send application",
+          "success_title": "Thank you. Your application is with our intake team.",
+          "success_message": "An intake coordinator will contact you within three business days to set up a first meeting. For privacy, this confirmation does not repeat anything you wrote in the application.",
+          "confirmation": true,
+          "consent_text": "I am the person applying, or I have their or their guardian's permission to share this information. I understand this form is not for emergencies.",
+          "crm": true,
+          "statuses": ["New application", "Under review", "Additional information needed", "Intake meeting scheduled", "Accepted / pending start", "Waitlist", "Closed"]
+        }
+      }
+    },
+    {
+      "key": "referral",
+      "title": "Referral",
+      "schema": {
+        "fields": [
+          { "type": "step", "label": "About you" },
+          { "type": "note", "label": "For professionals", "help": "This form is for coordinators, discharge planners, social workers and agency staff. Individuals and families can use the application for services." },
+          { "key": "referrer_name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "width": "half", "role": "name", "crm": true },
+          { "key": "referrer_role", "type": "select", "label": "Your role", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["Coordinator of Community Services (CCS)", "Hospital discharge planner", "Social worker", "Agency or provider staff", "Other professional"] },
+          { "key": "referrer_org", "type": "text", "label": "Organization", "required": true, "sensitive": false, "width": "half", "crm": true },
+          { "key": "referrer_email", "type": "email", "label": "Work email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "referrer_phone", "type": "tel", "label": "Direct phone", "required": true, "sensitive": false, "width": "half", "role": "phone", "crm": true },
+
+          { "type": "step", "label": "The individual" },
+          { "key": "person_name", "type": "text", "label": "Individual's full name", "required": true, "sensitive": true, "width": "half" },
+          { "key": "person_dob", "type": "date", "label": "Date of birth", "required": true, "sensitive": true, "width": "half" },
+          { "key": "county", "type": "select", "label": "County of residence", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County", "Another Maryland county"] },
+          { "key": "language", "type": "text", "label": "Preferred language", "sensitive": false, "width": "half" },
+          { "key": "setting", "type": "select", "label": "Where is the individual living now?", "required": true, "sensitive": true, "width": "half", "options": ["Family home", "Own home or apartment", "Another provider's home", "Hospital or rehabilitation facility", "Nursing facility", "Somewhere else"] },
+          { "key": "discharge_date", "type": "date", "label": "Expected discharge date", "sensitive": true, "width": "half", "show_if": { "field": "setting", "op": "is", "value": "Hospital or rehabilitation facility" } },
+          { "key": "family_contact", "type": "tel", "label": "Phone for the individual or family", "sensitive": true, "width": "half", "help": "We contact you first, unless your notes say otherwise." },
+          { "key": "has_guardian", "type": "radio", "label": "Does the individual have a legal guardian?", "required": true, "sensitive": true, "options": ["Yes", "No", "Guardianship is in progress", "Not sure"] },
+          { "key": "guardian_name", "type": "text", "label": "Guardian's name", "required": true, "sensitive": true, "width": "half", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+          { "key": "guardian_relationship", "type": "text", "label": "Relationship to the individual", "sensitive": true, "width": "half", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+          { "key": "guardian_phone", "type": "tel", "label": "Guardian's phone", "required": true, "sensitive": true, "width": "half", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+          { "key": "guardian_email", "type": "email", "label": "Guardian's email", "sensitive": true, "width": "half", "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+          { "key": "guardian_aware", "type": "radio", "label": "Does the guardian know about this referral?", "required": true, "sensitive": true, "options": ["Yes", "Not yet"], "show_if": { "field": "has_guardian", "op": "is", "value": "Yes" } },
+
+          { "type": "step", "label": "Services and funding" },
+          { "key": "requested_services", "type": "checkboxes", "label": "Services requested", "required": true, "sensitive": true, "options": ["Community Living / Residential", "Personal Supports", "Respite", "Community Development Services", "Supported Living", "Transportation", "Nursing Supports", "Not sure yet"] },
+          { "key": "dda_status", "type": "radio", "label": "Is the individual eligible for DDA funding?", "required": true, "sensitive": true, "help": "DDA is the Maryland Developmental Disabilities Administration.", "options": ["Yes", "No", "Applied", "Not sure"] },
+          { "key": "funding_details", "type": "text", "label": "Funding details, if known", "sensitive": true, "help": "For example: services approved in the plan, or a planned start date.", "show_if": { "field": "dda_status", "op": "is", "value": "Yes" } },
+          { "key": "assigned_ccs", "type": "text", "label": "Assigned Coordinator of Community Services (CCS)", "sensitive": true, "width": "half", "help": "Name and agency, or \"None yet\".", "show_if": { "field": "referrer_role", "op": "is_not", "value": "Coordinator of Community Services (CCS)" } },
+          { "key": "ccs_contact", "type": "text", "label": "CCS phone or email", "sensitive": true, "width": "half", "show_if": { "field": "referrer_role", "op": "is_not", "value": "Coordinator of Community Services (CCS)" } },
+          { "key": "needed_by", "type": "select", "label": "How soon are services needed?", "required": true, "sensitive": false, "width": "half", "crm": true, "options": ["Within 30 days", "1 to 3 months", "3 to 6 months", "No fixed date"] },
+
+          { "type": "step", "label": "Support needs and documents" },
+          { "key": "support_needs", "type": "textarea", "label": "Support needs", "required": true, "sensitive": true, "help": "Daily living, communication, mobility, health and behavior support. A few sentences is enough to start." },
+          { "key": "plan_for", "type": "checkboxes", "label": "Is there anything we should plan for?", "sensitive": true, "options": ["Nursing or medication support", "Wheelchair or other mobility equipment", "A behavior support plan", "An interpreter or communication support", "None of these"] },
+          { "key": "documents", "type": "file", "label": "Documents", "sensitive": true, "help": "Optional. For example: the DDA eligibility letter, the current plan, a discharge summary or recent assessments. Up to 5 files." },
+          { "key": "notes", "type": "textarea", "label": "Notes for our intake team", "sensitive": true, "help": "Optional. Timing, risks, or who we should contact first." }
+        ],
+        "settings": {
+          "submit_label": "Send referral",
+          "success_title": "Referral received",
+          "success_message": "Our intake team reviews new referrals within two business days and will contact you at the details you gave. For privacy, this confirmation does not include anything about the individual.",
+          "confirmation": true,
+          "consent_text": "I confirm the individual, or their guardian, knows this referral is being made, or that I am making it as part of a discharge or care plan.",
+          "crm": true,
+          "statuses": ["New referral", "Under review", "Additional information needed", "Contacted", "Accepted / pending start", "Closed / not accepted"]
+        }
+      }
+    },
+    {
+      "key": "appointment-request",
+      "title": "Program inquiry",
+      "schema": {
+        "fields": [
+          { "key": "provider", "type": "text", "label": "Program", "sensitive": false },
+          { "key": "name", "type": "text", "label": "Your name", "required": true, "sensitive": false, "role": "name", "crm": true },
+          { "key": "email", "type": "email", "label": "Email", "required": true, "sensitive": false, "width": "half", "role": "email", "crm": true },
+          { "key": "phone", "type": "tel", "label": "Phone", "required": true, "sensitive": false, "width": "half", "role": "phone" },
+          { "key": "asking_as", "type": "radio", "label": "You are asking as", "required": true, "sensitive": false, "options": ["The person who would receive services", "Family member or guardian", "Coordinator or other professional"] },
+          { "key": "question", "type": "select", "label": "What would you like to know?", "required": true, "sensitive": false, "options": ["Openings and waitlist", "Arranging a visit", "How to apply", "Something else"] },
+          { "key": "notes", "type": "textarea", "label": "Anything else?", "sensitive": true, "help": "Optional. Please keep health details for the application." }
+        ],
+        "settings": {
+          "submit_label": "Send inquiry",
+          "success_title": "Inquiry received",
+          "success_message": "The program manager or our intake team will reply within two business days.",
+          "confirmation": true,
+          "crm": true,
+          "statuses": ["New", "Replied", "Visit arranged", "Closed"]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "steps": [
+      { "filter": "area", "question": "Which county does the person live in, or plan to live in?", "help": "We provide services in six central Maryland counties." },
+      { "filter": "coverage", "question": "Where do things stand with DDA funding?", "help": "DDA is the Maryland Developmental Disabilities Administration. It pays for most of our services." },
+      { "filter": "audience", "question": "Who will receive services?" }
+    ],
+    "rules": [
+      {
+        "label": "Moving from a hospital or facility",
+        "when": { "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"], "audience": ["Moving from a hospital or facility"] },
+        "then": { "type": "url", "message": "Moves out of a hospital or facility are planned with the discharge team and the person's Coordinator of Community Services (CCS). Ask either of them to send us a referral, so the records we need arrive in one place.", "page": "refer", "button": "Go to the referral portal", "providers": true }
+      },
+      {
+        "label": "Our counties, DDA funding approved",
+        "when": { "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"], "coverage": ["DDA funding approved"] },
+        "then": { "type": "url", "message": "We serve your county and work with DDA funding. The application takes about ten minutes, and you can attach documents as you go.", "page": "apply", "button": "Apply for our services", "providers": true }
+      },
+      {
+        "label": "Our counties, DDA application in progress",
+        "when": { "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"], "coverage": ["DDA application in progress"] },
+        "then": { "type": "url", "message": "You can apply to us while the state reviews the application. We can meet and start planning now. Services funded by DDA begin once funding is approved.", "page": "apply", "button": "Apply for our services", "providers": true }
+      },
+      {
+        "label": "Not yet applied to DDA",
+        "when": { "coverage": ["Not yet applied to DDA"] },
+        "then": { "type": "url", "message": "Most of our services are paid for through DDA, so the first step is usually the state's application. The state's website has its application and eligibility information. Our intake team can also talk you through it.", "url": "https://health.maryland.gov/dda", "button": "Open the state DDA website", "providers": true }
+      },
+      {
+        "label": "Our counties, private pay",
+        "when": { "area": ["Anne Arundel County", "Baltimore City", "Baltimore County", "Carroll County", "Harford County", "Howard County"], "coverage": ["Private pay"] },
+        "then": { "type": "providers", "message": "These programs accept private payment in your county. Open one to ask about openings and rates.", "providers": true }
+      }
+    ],
+    "fallback": { "message": "We may not serve that county yet, or we may not offer what those answers point to. Call our intake line or send us a note. We will tell you plainly whether we can help, and who to ask if we cannot.", "button": "Contact us", "page": "contact" }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "slug": "home",
+      "sections": [
+        {
+          "type": "hero",
+          "eyebrow": "Developmental disability services in central Maryland",
+          "heading": "Support at home, at work and in the community",
+          "text": "Sycamore Mill supports children, young adults and adults with intellectual and developmental disabilities in six Maryland counties. Families can apply online. Coordinators can send a referral in about ten minutes.",
+          "buttons": [
+            { "label": "Apply for services", "page": "apply" },
+            { "label": "Send a referral", "page": "refer" }
+          ],
+          "points": ["Services in six central Maryland counties", "We work with DDA funding and private pay", "An intake coordinator replies within three business days"],
+          "art": "human-services"
+        },
+        {
+          "type": "router",
+          "tint": true,
+          "eyebrow": "Three questions",
+          "heading": "Find the right next step",
+          "text": "County, funding and who services are for decide where to start. Answer three questions and we will point you to our application, the referral portal or the state's DDA website."
+        },
+        {
+          "type": "split",
+          "heading": "Applying to the state is not the same as applying to us",
+          "text": "The state decides who is eligible for DDA funding. We decide, with you, whether one of our programs is a good fit. Many families start both at the same time.",
+          "points": ["State DDA eligibility: through the state's own website", "Our services: through our online application", "Not sure: a free 30-minute meeting with our intake team"],
+          "buttons": [{ "label": "Where to begin", "page": "getting-started" }]
+        },
+        {
+          "type": "services",
+          "tint": true,
+          "eyebrow": "What we offer",
+          "heading": "Services",
+          "text": "Every service is planned around one person at a time. Most are paid for through DDA funding.",
+          "count": 8,
+          "columns": 4,
+          "buttons": [{ "label": "About our services", "page": "services", "style": "quiet" }]
+        },
+        {
+          "type": "providers",
+          "eyebrow": "Programs and locations",
+          "heading": "Where we work",
+          "count": 4,
+          "columns": 4,
+          "buttons": [{ "label": "See all programs", "page": "programs", "style": "quiet" }]
+        },
+        {
+          "type": "steps",
+          "tint": true,
+          "eyebrow": "How applying works",
+          "heading": "From first contact to first day",
+          "items": [
+            { "title": "Apply or refer", "text": "Families apply online. Coordinators, discharge planners and social workers use the referral portal." },
+            { "title": "Meet our intake team", "text": "We call within three business days to set up a meeting at home, at our office or by video." },
+            { "title": "Plan the start", "text": "With the person and their coordinator, we agree on the services, the staff and a start date." }
+          ]
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Working with someone on your caseload?",
+          "heading": "Send a referral in about ten minutes",
+          "text": "The referral portal asks for what our intake team needs, documents included, so records never have to go by email or fax.",
+          "buttons": [
+            { "label": "Send a referral", "page": "refer" },
+            { "label": "Call (410) 555-0157", "url": "tel:+14105550157", "style": "quiet" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "programs",
+      "title": "Programs",
+      "slug": "programs",
+      "sections": [
+        {
+          "type": "directory",
+          "eyebrow": "Programs and locations",
+          "heading": "Find a program",
+          "text": "Filter by county, funding and who the program serves. Each program page lists its services and how to ask about openings."
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "slug": "our-services",
+      "sections": [
+        {
+          "type": "services",
+          "eyebrow": "What we offer",
+          "heading": "Services",
+          "text": "Every service starts from the person's own plan: what they want their days to look like, and the support that makes it possible.",
+          "count": 12,
+          "columns": 3
+        },
+        {
+          "type": "split",
+          "tint": true,
+          "heading": "How services are paid for",
+          "text": "Most of our services are funded by the Maryland Developmental Disabilities Administration (DDA), through the person's plan. Their Coordinator of Community Services (CCS) helps write that plan. Some families pay privately for respite or personal supports.",
+          "points": ["Services follow the person's plan", "Their CCS helps when the plan needs to change", "Private pay is possible for some services"],
+          "buttons": [
+            { "label": "Apply for services", "page": "apply" },
+            { "label": "Where to begin", "page": "getting-started" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "apply",
+      "title": "Apply for services",
+      "slug": "apply",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "Apply for our services",
+          "heading": "Application for services",
+          "text": "For individuals, families and guardians. It takes about ten minutes, and you can attach documents at the end. Coordinators and other professionals will find the referral portal quicker.",
+          "form": "apply",
+          "aside": {
+            "heading": "How we handle what you share",
+            "text": "Answers about the person, their health and their support needs are encrypted before they are saved. Only our intake staff can read them, after signing in, and every time someone opens an application it is recorded.\n\nThe confirmation email we send you does not repeat anything you wrote."
+          }
+        },
+        {
+          "type": "notice",
+          "tone": "info",
+          "title": "Not yet eligible for DDA funding?",
+          "text": "You can apply to us at the same time. The Where to begin page links to the state's application and eligibility information."
+        }
+      ]
+    },
+    {
+      "key": "refer",
+      "title": "Referral portal",
+      "slug": "referrals",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "Referral portal",
+          "heading": "Refer someone to our services",
+          "text": "For Coordinators of Community Services, hospital discharge planners, social workers and agency staff. You get an email confirming we received it, and we reply to you within two business days.",
+          "form": "referral",
+          "aside": {
+            "heading": "What happens next",
+            "text": "An intake coordinator reviews every referral. If anything is missing, we contact you, not the family, unless your notes say otherwise.\n\nEach referral moves through the same stages: new referral, under review, additional information needed, contacted, accepted / pending start, or closed / not accepted. Your intake coordinator keeps you posted as it moves."
+          }
+        },
+        {
+          "type": "faq",
+          "tint": true,
+          "heading": "For referrers",
+          "items": [
+            { "q": "Can I refer someone who is not yet eligible for DDA funding?", "a": "Yes. Choose \"No\" or \"Applied\" for funding status. We can start planning while the state reviews the application, but most services cannot begin until funding is approved." },
+            { "q": "Which documents help most?", "a": "The DDA eligibility letter, the current plan, and any recent assessments or discharge summary. Send what you have. We will ask for the rest." },
+            { "q": "Does the family need to know?", "a": "Yes. The individual, or their guardian, should know about the referral. The form asks you to confirm this." },
+            { "q": "Can I send a referral by fax or email instead?", "a": "Please use this form. It keeps records encrypted and out of inboxes. If you cannot, call the intake line at (410) 555-0157 and we will arrange another way." }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "getting-started",
+      "title": "Where to begin",
+      "slug": "where-to-begin",
+      "sections": [
+        {
+          "type": "prose",
+          "tag": "h1",
+          "eyebrow": "Where to begin",
+          "heading": "Two different applications",
+          "html": "<p>Getting services usually takes two separate steps, handled by two different organizations. The state decides whether a person is eligible for funding from the Developmental Disabilities Administration (DDA). We decide, with you, whether one of our programs is a good fit.</p><p>Many families start both at the same time. If you are not sure where you stand, book a meeting with our intake team at the bottom of this page.</p>"
+        },
+        {
+          "type": "split",
+          "tint": true,
+          "heading": "1. Apply for state DDA eligibility",
+          "text": "Eligibility for DDA funding is decided by the State of Maryland, not by Sycamore Mill. The state's website has its application and eligibility information.",
+          "points": ["Decided by the state, not by us", "Opens the state's website in a new tab", "Our intake team can talk you through it"],
+          "buttons": [{ "label": "Go to the state DDA website", "url": "https://health.maryland.gov/dda", "external": true }]
+        },
+        {
+          "type": "split",
+          "heading": "2. Apply for our services",
+          "text": "Our application tells us who the person is, which services they are looking for, and where things stand with funding. It takes about ten minutes.",
+          "points": ["For individuals, families and guardians", "Attach documents securely", "Coordinators and other professionals: use the referral portal"],
+          "buttons": [
+            { "label": "Apply for our services", "page": "apply" },
+            { "label": "Send a referral", "page": "refer" }
+          ]
+        },
+        {
+          "type": "booking",
+          "tint": true,
+          "eyebrow": "Not sure where to begin?",
+          "heading": "Talk it through with our intake team",
+          "text": "Book a free 30-minute introductory meeting, by video or at our Columbia office. Bring your questions. You do not need any paperwork. Prefer the phone? Call (410) 555-0157."
+        },
+        {
+          "type": "faq",
+          "heading": "Questions about getting started",
+          "items": [
+            { "q": "What is a Coordinator of Community Services?", "a": "A Coordinator of Community Services (CCS) helps a person apply for DDA services, write their plan and choose providers. If the person is already eligible, they usually have one. Ask them to send us a referral." },
+            { "q": "Can we apply to you before the state decides?", "a": "Yes. We can meet and start planning. Most services begin only once DDA funding is approved, unless you pay privately." },
+            { "q": "What if the person does not live in one of your counties?", "a": "Call us anyway. If we cannot help, we will tell you who to ask." }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title": "Careers",
+      "slug": "careers",
+      "sections": [
+        {
+          "type": "split",
+          "tag": "h1",
+          "eyebrow": "Careers",
+          "heading": "Work with us",
+          "text": "We hire people who are patient, reliable and good company. Many of our best Direct Support Professionals had never done this work before they joined. We train you, and we pay you while we do.",
+          "art": "human-services",
+          "points": ["Paid training before your first shift", "Full-time and part-time schedules", "Days, evenings, overnights and weekends"],
+          "buttons": [{ "label": "See open positions", "url": "https://example.com/careers", "external": true }]
+        },
+        {
+          "type": "links",
+          "tint": true,
+          "eyebrow": "Roles we hire for",
+          "heading": "Open positions are on our recruiting site",
+          "text": "Applications are handled on our recruiting site, which opens in a new tab. This website does not take job applications.",
+          "items": [
+            { "label": "Direct Support Professionals", "url": "https://example.com/careers#direct-support", "external": true, "note": "Support people at home and in the community. No experience needed." },
+            { "label": "Nurses (RN and LPN)", "url": "https://example.com/careers#nursing", "external": true, "note": "Health planning, staff training and medication oversight." },
+            { "label": "Program managers", "url": "https://example.com/careers#managers", "external": true, "note": "Lead a home or a community program and the team that runs it." },
+            { "label": "Administrative staff", "url": "https://example.com/careers#administration", "external": true, "note": "Scheduling, billing, human resources and intake." }
+          ]
+        },
+        {
+          "type": "steps",
+          "eyebrow": "How hiring works",
+          "heading": "Three steps, usually within two weeks",
+          "items": [
+            { "title": "Apply online", "text": "Choose a role on our recruiting site. It takes about fifteen minutes." },
+            { "title": "A short phone call", "text": "Someone from our team calls to talk about the role, your schedule and any questions you have." },
+            { "title": "Meet the team", "text": "An interview and a paid shadow shift, so you can see the work before you decide." }
+          ]
+        },
+        {
+          "type": "faq",
+          "tint": true,
+          "heading": "Questions about working here",
+          "items": [
+            { "q": "Do I need experience?", "a": "Not for Direct Support Professional roles. Training includes CPR and first aid. Staff who give medications complete extra training, which we arrange and pay for." },
+            { "q": "Do I need a car?", "a": "For most community roles, yes, with a valid license and insurance. Some roles in our homes do not need one." },
+            { "q": "Can I apply in person?", "a": "Please apply online. If you need help with the application, call (410) 555-0157 and ask for human resources." }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "title": "Questions",
+      "slug": "questions",
+      "sections": [
+        {
+          "type": "faq",
+          "eyebrow": "Common questions",
+          "heading": "Questions",
+          "items": [
+            { "q": "Who do you serve?", "a": "Children, young adults and adults with intellectual and developmental disabilities, in Anne Arundel, Baltimore, Carroll, Harford and Howard Counties and in Baltimore City." },
+            { "q": "How are services paid for?", "a": "Most services are funded by the Maryland Developmental Disabilities Administration (DDA), through the person's plan. Some families pay privately for respite or personal supports. We talk costs through before anything starts." },
+            { "q": "Do I need to be eligible for DDA funding before I apply?", "a": "No. You can apply to us at any stage. If you have not applied to the state yet, start that application too. The Where to begin page explains both." },
+            { "q": "How long is the wait?", "a": "It depends on the service and the county. Homes have waitlists. Personal supports and respite usually start sooner. We give you our best estimate at the first meeting." },
+            { "q": "Can we choose or change staff?", "a": "Yes. We match staff on interests, language and schedule. If a match is not working, tell us and we will change it." },
+            { "q": "Who do I call outside office hours?", "a": "People we support and their families can reach our on-call supervisor evenings, weekends and holidays at (410) 555-0158. In an emergency, call 911." }
+          ]
+        },
+        {
+          "type": "cta",
+          "heading": "Still have a question?",
+          "buttons": [
+            { "label": "Contact the office", "page": "contact" },
+            { "label": "Book an introductory meeting", "page": "getting-started", "style": "quiet" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "slug": "contact",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "Contact",
+          "heading": "Contact our office",
+          "text": "For general questions, partnerships and volunteering. To apply for services or refer someone, use the application or the referral portal, which keep personal details secure.",
+          "form": "contact",
+          "aside": { "heading": "Office", "info": true }
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "title": "Privacy",
+      "slug": "privacy",
+      "sections": [
+        {
+          "type": "prose",
+          "tag": "h1",
+          "heading": "Privacy",
+          "html": "<p><em>Sample text. Replace it with your own notice, reviewed by your counsel.</em></p><h2>What this website collects</h2><p>When you apply, send a referral, ask a question or book a meeting, your answers are stored on this website. Answers about a person's health, disability, support needs and funding, and every uploaded document, are encrypted before they are stored.</p><h2>Who can see it</h2><p>Only our intake staff, after signing in. Each time someone opens an application or referral, it is recorded. Notification emails to our staff say that something arrived. They do not contain your answers.</p><h2>What this website does not do</h2><p>It loads no advertising or analytics trackers, and it does not share your visit with social networks.</p><h2>Your choices</h2><p>You can ask for a copy of what we hold about you from this website, or ask us to delete it, by contacting the office. Once someone receives services from us, their records are kept under our service records policy.</p>"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "primary": [
+      { "page": "programs", "label": "Programs" },
+      { "page": "services", "label": "Services" },
+      { "page": "getting-started", "label": "Where to begin" },
+      { "page": "apply", "label": "Apply" },
+      { "page": "careers", "label": "Careers" },
+      { "page": "contact", "label": "Contact" }
+    ],
+    "footer": [
+      { "page": "apply", "label": "Apply for services" },
+      { "page": "refer", "label": "Referral portal" },
+      { "page": "faq", "label": "Questions" },
+      { "url": "https://health.maryland.gov/dda", "label": "Maryland DDA (state website)" },
+      { "page": "privacy", "label": "Privacy" }
+    ]
+  }
+}

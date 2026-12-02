@@ -1,0 +1,1668 @@
+/*
+Theme Name: Careframe
+Description: The presentation shell for the Careframe plugin: design tokens, self-hosted type, an accessible header and footer. Three built-in designs (clinic, human services, local services). Works with the free Elementor plugin and without it. Makes no request to any third-party host.
+Version: 1.0.0
+Requires at least: 6.8
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: careframe-theme
+Tags: one-column, custom-logo, custom-menu, editor-style, translation-ready, accessibility-ready
+*/
+
+/*
+ * Contents
+ *  1. Tokens (fallbacks; the active design is printed inline after this file)
+ *  2. Base
+ *  3. Typography
+ *  4. Buttons and form controls
+ *  5. Layout helpers
+ *  6. Notice bar and header
+ *  7. Page head, content, lists of posts
+ *  8. Comments, search, 404
+ *  9. Footer
+ * 10. Elementor core widgets
+ * 11. Per-design rules
+ * 12. WordPress classes, motion, print
+ */
+
+/* 1. Tokens ------------------------------------------------------------- */
+
+:root {
+	--fd-bg: #f8f5ef;
+	--fd-surface: #ffffff;
+	--fd-ink: #1d2a2a;
+	--fd-muted: #536262;
+	--fd-line: #dcd6c9;
+	--fd-accent: #1f5c55;
+	--fd-accent-ink: #ffffff;
+	--fd-accent-soft: #e3eeea;
+	--fd-highlight: #e9b872;
+	--fd-focus: #1a56db;
+	--fd-radius: 14px;
+	--fd-font-display: Georgia, "Times New Roman", serif;
+	--fd-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--fd-shadow: 0 1px 2px rgba(29, 42, 42, 0.06), 0 6px 20px rgba(29, 42, 42, 0.07);
+
+	--cf-display-weight: 500;
+	--cf-display-tracking: -0.02em;
+	--cf-display-leading: 1.1;
+	--cf-display-stretch: normal;
+	--cf-display-scale: 1;
+	--cf-body-size: 1.0625rem;
+	--cf-body-leading: 1.6;
+
+	--cf-shell: 1140px;
+	--cf-read: 44rem;
+	--cf-gutter: clamp(1.125rem, 4vw, 2.5rem);
+	--cf-footer-bg: var(--fd-ink);
+	--cf-footer-ink: var(--fd-bg);
+	--cf-footer-rule: transparent;
+}
+
+/* 2. Base --------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--fd-bg);
+	color: var(--fd-ink);
+	font-family: var(--fd-font-body);
+	font-size: var(--cf-body-size);
+	line-height: var(--cf-body-leading);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	overflow-wrap: break-word;
+}
+
+img,
+svg,
+video,
+iframe {
+	max-width: 100%;
+}
+
+img,
+video {
+	height: auto;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--fd-focus);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+.cf-main:focus {
+	outline: none;
+}
+
+.cf-main {
+	display: block;
+	min-height: 40vh;
+}
+
+.cf-icon {
+	flex: none;
+}
+
+/* 3. Typography --------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 0.55em;
+	color: var(--fd-ink);
+	font-family: var(--fd-font-display);
+	font-weight: var(--cf-display-weight);
+	font-stretch: var(--cf-display-stretch);
+	font-optical-sizing: auto;
+	letter-spacing: var(--cf-display-tracking);
+	line-height: var(--cf-display-leading);
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: calc(clamp(2.3rem, 1.55rem + 3.3vw, 3.9rem) * var(--cf-display-scale));
+}
+
+h2 {
+	font-size: calc(clamp(1.8rem, 1.4rem + 1.8vw, 2.7rem) * var(--cf-display-scale));
+}
+
+h3 {
+	font-size: calc(clamp(1.4rem, 1.25rem + 0.7vw, 1.8rem) * var(--cf-display-scale));
+	line-height: calc(var(--cf-display-leading) + 0.08);
+}
+
+h4 {
+	font-size: 1.25rem;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+h5 {
+	font-size: 1.0625rem;
+	line-height: 1.3;
+	letter-spacing: 0;
+}
+
+h6 {
+	font-family: var(--fd-font-body);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	font-stretch: normal;
+	letter-spacing: 0.09em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+pre,
+table,
+figure {
+	margin: 0 0 1.15em;
+}
+
+a {
+	color: var(--fd-accent);
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	color: var(--fd-ink);
+}
+
+strong,
+b {
+	font-weight: 700;
+}
+
+small {
+	font-size: 0.875em;
+}
+
+ul,
+ol {
+	padding-left: 1.35em;
+}
+
+li + li {
+	margin-top: 0.35em;
+}
+
+li > ul,
+li > ol {
+	margin: 0.35em 0 0;
+}
+
+::marker {
+	color: var(--fd-accent);
+}
+
+dt {
+	font-weight: 700;
+}
+
+dd {
+	margin: 0 0 0.6em;
+}
+
+blockquote {
+	margin-inline: 0;
+	padding: 0.2em 0 0.2em 1.25em;
+	border-left: 3px solid var(--fd-accent);
+	font-size: 1.15em;
+	line-height: 1.5;
+}
+
+blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+blockquote cite {
+	display: block;
+	margin-top: 0.6em;
+	font-size: 0.8em;
+	font-style: normal;
+	color: var(--fd-muted);
+}
+
+hr {
+	height: 0;
+	margin: 2.5em 0;
+	border: 0;
+	border-top: 1px solid var(--fd-line);
+}
+
+code,
+kbd,
+pre,
+samp {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-size: 0.9em;
+}
+
+:not(pre) > code {
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: var(--fd-accent-soft);
+}
+
+pre {
+	padding: 1rem 1.15rem;
+	overflow-x: auto;
+	border: 1px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-surface);
+	line-height: 1.5;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+	padding: 0.65em 0.75em;
+	border-bottom: 1px solid var(--fd-line);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	font-weight: 700;
+}
+
+thead th {
+	border-bottom: 2px solid var(--fd-ink);
+}
+
+figcaption,
+.wp-caption-text,
+.widget-image-caption {
+	margin-top: 0.6em;
+	font-size: 0.9em;
+	color: var(--fd-muted);
+}
+
+mark {
+	padding: 0 0.15em;
+	background: var(--fd-highlight);
+	color: var(--fd-ink);
+}
+
+/* 4. Buttons and form controls ----------------------------------------- */
+
+.cf-btn,
+body .wp-block-button__link,
+:where(input[type="submit"], input[type="button"]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0.6rem 1.2rem;
+	border: 1.5px solid var(--fd-ink);
+	border-radius: var(--fd-radius);
+	background: transparent;
+	color: var(--fd-ink);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cf-btn--primary,
+body .wp-block-button__link,
+:where(input[type="submit"]) {
+	border-color: var(--fd-accent);
+	background: var(--fd-accent);
+	color: var(--fd-accent-ink);
+}
+
+body .wp-block-button.is-style-outline > .wp-block-button__link {
+	border-color: var(--fd-ink);
+	background: transparent;
+	color: var(--fd-ink);
+}
+
+.cf-btn:hover,
+body .wp-block-button__link:hover,
+body .wp-block-button.is-style-outline > .wp-block-button__link:hover,
+:where(input[type="submit"], input[type="button"]):hover {
+	border-color: var(--fd-ink);
+	background: var(--fd-ink);
+	color: var(--fd-bg);
+}
+
+:where(input[type="text"], input[type="email"], input[type="url"], input[type="tel"], input[type="search"], input[type="number"], input[type="password"], input[type="date"], select, textarea) {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.55rem 0.75rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-surface);
+	color: var(--fd-ink);
+	font: inherit;
+	line-height: 1.4;
+}
+
+:where(textarea) {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+:where(label) {
+	font-weight: 600;
+}
+
+/* 5. Layout helpers ----------------------------------------------------- */
+
+.cf-shell {
+	width: min(100% - 2 * var(--cf-gutter), var(--cf-shell));
+	margin-inline: auto;
+}
+
+.cf-shell.cf-read {
+	width: min(100% - 2 * var(--cf-gutter), var(--cf-read));
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.cf-skip {
+	position: absolute;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 100;
+	padding: 0.7rem 1rem;
+	border-radius: var(--fd-radius);
+	background: var(--fd-ink);
+	color: var(--fd-bg);
+	font-weight: 600;
+	text-decoration: none;
+	transform: translateY(-200%);
+}
+
+.cf-skip:focus {
+	color: var(--fd-bg);
+	transform: none;
+}
+
+/* 6. Notice bar and header --------------------------------------------- */
+
+.cf-noticebar {
+	--fd-focus: var(--fd-bg);
+	background: var(--fd-ink);
+	color: var(--fd-bg);
+	font-size: 0.925rem;
+	line-height: 1.45;
+}
+
+.cf-noticebar p {
+	margin-block: 0;
+	padding-block: 0.6rem;
+	text-align: center;
+	text-wrap: balance;
+}
+
+.cf-noticebar a {
+	color: inherit;
+	font-weight: 700;
+}
+
+.cf-header {
+	position: relative;
+	z-index: 50;
+	border-bottom: 1px solid var(--fd-line);
+	background: var(--fd-bg);
+}
+
+.cf-header__row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem 1.75rem;
+	min-height: 4.75rem;
+	padding-block: 0.75rem;
+}
+
+.cf-brand {
+	/* The name takes whatever the menu leaves and wraps to two lines before the menu wraps. */
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.cf-brand__name {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--fd-ink);
+	font-family: var(--fd-font-display);
+	font-size: 1.35rem;
+	font-weight: 600;
+	font-stretch: var(--cf-display-stretch);
+	letter-spacing: -0.015em;
+	line-height: 1.12;
+	text-decoration: none;
+	text-wrap: balance;
+}
+
+.cf-brand__name:hover {
+	color: var(--fd-accent);
+}
+
+.custom-logo-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.custom-logo {
+	display: block;
+	width: auto;
+	max-height: 56px;
+}
+
+.cf-header__panel {
+	display: flex;
+	flex: 0 1 auto;
+	align-items: center;
+	gap: 1.5rem;
+	min-width: 0;
+}
+
+.cf-nav {
+	min-width: 0;
+}
+
+.cf-menu,
+.cf-menu .sub-menu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cf-menu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0 1.35rem;
+}
+
+.cf-menu > li > a {
+	white-space: nowrap;
+}
+
+.cf-menu li {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin: 0;
+}
+
+.cf-menu a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--fd-ink);
+	font-size: 0.975rem;
+	font-weight: 500;
+	line-height: 1.25;
+	text-decoration: none;
+}
+
+.cf-menu a:hover {
+	color: var(--fd-accent);
+}
+
+.cf-menu .current-menu-item > a,
+.cf-menu .current_page_item > a,
+.cf-menu .current-menu-ancestor > a,
+.cf-menu .current_page_ancestor > a {
+	text-decoration: underline;
+	text-decoration-color: var(--fd-accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.5em;
+}
+
+.cf-subtoggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin-left: -0.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--fd-ink);
+	cursor: pointer;
+}
+
+.cf-subtoggle svg {
+	transition: transform 0.15s ease;
+}
+
+.cf-subtoggle[aria-expanded="true"] svg {
+	transform: rotate(180deg);
+}
+
+.cf-menu .sub-menu {
+	position: absolute;
+	top: calc(100% + 0.35rem);
+	left: -0.9rem;
+	z-index: 60;
+	display: none;
+	min-width: 15rem;
+	padding: 0.4rem;
+	border: 1px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-surface);
+	box-shadow: var(--fd-shadow);
+}
+
+.cf-menu li.is-open > .sub-menu,
+.no-js .cf-menu li:focus-within > .sub-menu {
+	display: block;
+}
+
+.cf-menu .sub-menu a {
+	width: 100%;
+	padding: 0.25rem 0.75rem;
+	border-radius: calc(var(--fd-radius) * 0.6);
+}
+
+.cf-menu .sub-menu a:hover {
+	background: var(--fd-accent-soft);
+	color: var(--fd-ink);
+}
+
+.cf-header__actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 1.1rem;
+}
+
+.cf-header__phone {
+	display: none;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 44px;
+	color: var(--fd-ink);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.cf-header__phone .cf-icon {
+	color: var(--fd-accent);
+}
+
+.cf-header__phone:hover {
+	color: var(--fd-accent);
+}
+
+.cf-header__cta {
+	white-space: nowrap;
+}
+
+.cf-menu-toggle {
+	display: none;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 44px;
+	padding: 0.4rem 0.85rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-surface);
+	color: var(--fd-ink);
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.cf-menu-toggle__bars {
+	display: grid;
+	gap: 4px;
+	width: 18px;
+}
+
+.cf-menu-toggle__bars span {
+	height: 2px;
+	border-radius: 1px;
+	background: currentColor;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cf-menu-toggle[aria-expanded="true"] .cf-menu-toggle__bars span:nth-child(1) {
+	transform: translateY(6px) rotate(45deg);
+}
+
+.cf-menu-toggle[aria-expanded="true"] .cf-menu-toggle__bars span:nth-child(2) {
+	opacity: 0;
+}
+
+.cf-menu-toggle[aria-expanded="true"] .cf-menu-toggle__bars span:nth-child(3) {
+	transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (min-width: 62.5em) {
+	/* Room for a two-line name; below this the menu wraps instead. */
+	.cf-brand {
+		min-width: 12rem;
+	}
+}
+
+@media (min-width: 75em) {
+	.cf-header__phone {
+		display: inline-flex;
+	}
+
+	/* Set by theme.js when the menu no longer fits on one line: the phone number steps aside. */
+	.cf-header.is-tight .cf-header__phone {
+		display: none;
+	}
+}
+
+@media (min-width: 62.5em) and (max-width: 74.99em) {
+	.cf-header__panel {
+		gap: 1.1rem;
+	}
+
+	.cf-menu {
+		column-gap: 1rem;
+	}
+}
+
+@media (max-width: 62.49em) {
+	.js .cf-menu-toggle {
+		display: inline-flex;
+	}
+
+	.cf-menu-toggle {
+		flex: none;
+	}
+
+	/* Without JavaScript the panel is simply part of the page, below the name. */
+	.no-js .cf-header__row {
+		flex-wrap: wrap;
+	}
+
+	.no-js .cf-brand {
+		flex-basis: 100%;
+	}
+
+	.cf-header__panel {
+		flex: 1 1 100%;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+	}
+
+	.js .cf-header__panel {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		display: none;
+		max-height: calc(100vh - 4.75rem);
+		padding: 0.25rem var(--cf-gutter) 1.5rem;
+		overflow-y: auto;
+		border-bottom: 1px solid var(--fd-line);
+		background: var(--fd-bg);
+		box-shadow: 0 18px 28px -18px rgba(0, 0, 0, 0.28);
+	}
+
+	.js .cf-header.is-open .cf-header__panel {
+		display: flex;
+	}
+
+	.cf-menu {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 0;
+	}
+
+	.cf-menu > li > a {
+		white-space: normal;
+	}
+
+	.cf-menu > li {
+		flex-wrap: wrap;
+		border-bottom: 1px solid var(--fd-line);
+	}
+
+	.cf-menu a,
+	.careframe-style-human-services .cf-menu a {
+		flex: 1;
+		min-height: 52px;
+		font-size: 1.0625rem;
+	}
+
+	.careframe-style-local-services .cf-menu a {
+		font-size: 0.95rem;
+	}
+
+	.cf-menu .current-menu-item > a,
+	.cf-menu .current_page_item > a {
+		text-underline-offset: 0.3em;
+	}
+
+	.cf-subtoggle {
+		margin-left: 0;
+	}
+
+	.cf-menu .sub-menu {
+		position: static;
+		width: 100%;
+		min-width: 0;
+		padding: 0 0 0.6rem 1rem;
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	.no-js .cf-menu .sub-menu {
+		display: block;
+	}
+
+	.no-js .cf-subtoggle {
+		display: none;
+	}
+
+	.cf-menu .sub-menu a {
+		min-height: 44px;
+		padding-inline: 0;
+		font-size: 1rem;
+	}
+
+	.cf-header__actions {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.5rem;
+		margin-top: 1.1rem;
+	}
+
+	.cf-header__phone {
+		display: inline-flex;
+		justify-content: center;
+	}
+
+	.cf-header__cta {
+		white-space: normal;
+		text-align: center;
+	}
+}
+
+/* 7. Page head, content, lists of posts -------------------------------- */
+
+.cf-pagehead {
+	padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.cf-pagehead__title {
+	margin: 0;
+}
+
+.cf-pagehead__intro {
+	margin-top: 1rem;
+	font-size: 1.15em;
+	color: var(--fd-muted);
+}
+
+.cf-pagehead__intro > :last-child {
+	margin-bottom: 0;
+}
+
+.entry-content > :first-child {
+	margin-top: 0;
+}
+
+.entry-content > :last-child {
+	margin-bottom: 0;
+}
+
+.entry-content :where(h2, h3, h4, h5, h6) {
+	margin-top: 1.7em;
+}
+
+.entry-content :where(h2, h3, h4, h5, h6) + :where(h2, h3, h4, h5, h6) {
+	margin-top: 0.6em;
+}
+
+.entry-content img {
+	border-radius: var(--fd-radius);
+}
+
+.entry-content :where(.wp-block-buttons, .wp-block-group, .wp-block-columns, .wp-block-image, .wp-block-table, .wp-block-quote) {
+	margin-bottom: 1.75em;
+}
+
+.entry-content blockquote {
+	margin-block: 1.75em;
+}
+
+.entry-content .alignwide {
+	width: min(100vw - 2 * var(--cf-gutter), var(--cf-shell));
+	max-width: none;
+	margin-inline: calc(50% - min(50vw - var(--cf-gutter), var(--cf-shell) / 2));
+}
+
+.entry-content .alignfull {
+	width: 100vw;
+	max-width: none;
+	margin-inline: calc(50% - 50vw);
+}
+
+.entry-content .alignfull img {
+	border-radius: 0;
+}
+
+.cf-featured img {
+	display: block;
+	width: 100%;
+	margin-bottom: 2rem;
+	border-radius: calc(var(--fd-radius) * 1.4);
+}
+
+.cf-built > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, table, pre, figure, .wp-block-group, .wp-block-columns, .wp-block-buttons, .wp-block-image) {
+	width: min(100% - 2 * var(--cf-gutter), var(--cf-read));
+	margin-inline: auto;
+}
+
+.cf-entry {
+	padding-block: 1.9rem;
+	border-top: 1px solid var(--fd-line);
+}
+
+.cf-entry:first-child {
+	border-top: 0;
+	padding-top: 0.5rem;
+}
+
+.cf-entry__meta,
+.cf-date {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+.cf-entry__title {
+	margin-bottom: 0.4em;
+	font-size: calc(clamp(1.45rem, 1.25rem + 0.9vw, 1.9rem) * var(--cf-display-scale));
+}
+
+.cf-entry__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.cf-entry__title a:hover {
+	color: var(--fd-accent);
+	text-decoration: underline;
+	text-decoration-thickness: 0.06em;
+}
+
+.cf-entry__summary > :last-child {
+	margin-bottom: 0.6rem;
+}
+
+.cf-entry__more {
+	margin: 0;
+	font-weight: 600;
+}
+
+.cf-entry__footer {
+	margin-top: 2.5rem;
+}
+
+.cf-tags a {
+	display: inline-block;
+	margin: 0 0.35rem 0.35rem 0;
+	padding: 0.2rem 0.7rem;
+	border-radius: 999px;
+	background: var(--fd-accent-soft);
+	color: var(--fd-ink);
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+.cf-tags a:hover {
+	text-decoration: underline;
+}
+
+.navigation {
+	margin-top: 2rem;
+}
+
+.nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	justify-content: space-between;
+}
+
+.pagination .nav-links {
+	justify-content: flex-start;
+	gap: 0.4rem;
+}
+
+.page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 0.8rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	color: var(--fd-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+a.page-numbers:hover {
+	border-color: var(--fd-ink);
+}
+
+.page-numbers.current {
+	border-color: var(--fd-ink);
+	background: var(--fd-ink);
+	color: var(--fd-bg);
+}
+
+.page-numbers.dots {
+	border-color: transparent;
+}
+
+.post-navigation .nav-links a {
+	display: block;
+	max-width: 22rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.post-navigation .nav-links a:hover {
+	text-decoration: underline;
+}
+
+.cf-postnav__label {
+	display: block;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+.cf-pagelinks {
+	margin-top: 2rem;
+	font-weight: 600;
+}
+
+.cf-none {
+	padding-block: 1rem 2rem;
+}
+
+/* 8. Comments, search, 404 --------------------------------------------- */
+
+.cf-comments {
+	margin-top: 3rem;
+}
+
+.cf-comments__title,
+.comment-reply-title {
+	font-size: calc(1.6rem * var(--cf-display-scale));
+}
+
+.cf-comments__list,
+.cf-comments__list .children {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cf-comments__list .children {
+	padding-left: clamp(1rem, 4vw, 2rem);
+}
+
+.cf-comments__list .comment-body {
+	padding-block: 1.25rem;
+	border-top: 1px solid var(--fd-line);
+}
+
+.comment-author .fn {
+	font-weight: 700;
+	font-style: normal;
+}
+
+.comment-metadata {
+	font-size: 0.875rem;
+}
+
+.comment-metadata a {
+	color: var(--fd-muted);
+}
+
+.comment-form > p {
+	margin-bottom: 1rem;
+}
+
+.comment-form label {
+	display: block;
+	margin-bottom: 0.3rem;
+}
+
+.comment-form-cookies-consent {
+	display: flex;
+	gap: 0.6rem;
+	align-items: flex-start;
+}
+
+.comment-form-cookies-consent label {
+	margin: 0;
+	font-weight: 400;
+}
+
+.comment-form-cookies-consent input {
+	width: 1.2rem;
+	height: 1.2rem;
+	margin-top: 0.25rem;
+	accent-color: var(--fd-accent);
+}
+
+.cf-search label {
+	display: block;
+	margin-bottom: 0.35rem;
+}
+
+.cf-search__row {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.cf-search__row input {
+	flex: 1;
+	min-width: 0;
+}
+
+.cf-404 {
+	padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.cf-404__code {
+	margin: 0 0 0.5rem;
+	color: var(--fd-accent);
+	font-family: var(--fd-font-display);
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+}
+
+.cf-404 .cf-search {
+	margin-block: 1.75rem;
+}
+
+/* 9. Footer ------------------------------------------------------------- */
+
+.cf-footer {
+	--fd-focus: var(--cf-footer-ink);
+	--cf-footer-muted: var(--cf-footer-ink);
+	--cf-footer-line: rgba(255, 255, 255, 0.22);
+	margin-top: clamp(3rem, 8vw, 6rem);
+	border-top: 6px solid var(--cf-footer-rule);
+	background: var(--cf-footer-bg);
+	color: var(--cf-footer-ink);
+	font-size: 0.975rem;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.cf-footer {
+		--cf-footer-muted: color-mix(in srgb, var(--cf-footer-ink) 80%, var(--cf-footer-bg));
+		--cf-footer-line: color-mix(in srgb, var(--cf-footer-ink) 24%, var(--cf-footer-bg));
+	}
+}
+
+.careframe-built .cf-footer {
+	margin-top: 0;
+}
+
+.cf-footer a {
+	color: inherit;
+	text-decoration-color: var(--cf-footer-line);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+.cf-footer a:hover {
+	color: inherit;
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 2px;
+}
+
+.cf-footer__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+	gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+	padding-block: clamp(2.75rem, 6vw, 4.25rem) 2.5rem;
+}
+
+.cf-footer__name {
+	margin: 0 0 0.9rem;
+	color: inherit;
+	font-family: var(--fd-font-display);
+	font-size: calc(1.7rem * var(--cf-display-scale));
+	font-weight: var(--cf-display-weight);
+	font-stretch: var(--cf-display-stretch);
+	letter-spacing: var(--cf-display-tracking);
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.cf-footer__address,
+.cf-footer__tagline {
+	margin: 0 0 0.75rem;
+	color: var(--cf-footer-muted);
+	font-style: normal;
+	line-height: 1.5;
+}
+
+.cf-footer__phone {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.cf-footer__phone a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.cf-footer__label {
+	margin: 0.35rem 0 0.9rem;
+	color: var(--cf-footer-muted);
+	font-family: var(--fd-font-body);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	font-stretch: normal;
+	letter-spacing: 0.09em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.cf-hours {
+	margin: 0;
+}
+
+.cf-hours > div {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	padding-block: 0.4rem;
+	border-bottom: 1px solid var(--cf-footer-line);
+}
+
+.cf-hours dt {
+	font-weight: 600;
+}
+
+.cf-hours dd {
+	margin: 0;
+	color: var(--cf-footer-muted);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.cf-footer__menu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cf-footer__menu li {
+	margin: 0;
+}
+
+.cf-footer__menu a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+}
+
+.cf-footer__base {
+	padding-block: 1.25rem 1.75rem;
+	border-top: 1px solid var(--cf-footer-line);
+	color: var(--cf-footer-muted);
+	font-size: 0.875rem;
+}
+
+.cf-footer__base p {
+	margin: 0;
+}
+
+@media (max-width: 47.99em) {
+	.cf-footer__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+}
+
+/* 10. Elementor core widgets ------------------------------------------- */
+
+/*
+ * The Careframe plugin turns off Elementor's default colours and fonts, so these rules are what
+ * its core widgets look like until someone styles a widget in the editor. Specificity is kept
+ * just above Elementor's defaults and below anything set per widget or in Site Settings.
+ */
+
+/* A top-level container lines up with the header and footer at every width, unless its padding is set in the editor. */
+.e-con.e-parent {
+	--container-default-padding-left: var(--cf-gutter);
+	--container-default-padding-right: var(--cf-gutter);
+}
+
+.elementor-widget-heading .elementor-heading-title {
+	line-height: var(--cf-display-leading);
+}
+
+.elementor-widget-heading h3.elementor-heading-title {
+	line-height: calc(var(--cf-display-leading) + 0.08);
+}
+
+.elementor-widget-heading :where(h4, h5, h6).elementor-heading-title {
+	line-height: 1.3;
+}
+
+.elementor .elementor-widget-text-editor a {
+	text-decoration: underline;
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.2em;
+}
+
+.elementor-widget-text-editor :where(p, ul, ol):last-child {
+	margin-bottom: 0;
+}
+
+body .elementor-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.7rem 1.3rem;
+	border: 1.5px solid var(--fd-accent);
+	border-radius: var(--fd-radius);
+	background-color: var(--fd-accent);
+	color: var(--fd-accent-ink);
+	fill: var(--fd-accent-ink);
+	font-family: var(--fd-font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body .elementor-button:hover,
+body .elementor-button:focus-visible {
+	border-color: var(--fd-ink);
+	background-color: var(--fd-ink);
+	color: var(--fd-bg);
+	fill: var(--fd-bg);
+}
+
+.elementor .elementor-widget-image img {
+	border-radius: var(--fd-radius);
+}
+
+body .elementor-widget-icon-list {
+	--e-icon-list-icon-size: 1.15em;
+}
+
+.elementor-widget-icon-list .elementor-icon-list-icon :where(i, svg) {
+	color: var(--fd-accent);
+	fill: var(--fd-accent);
+}
+
+.elementor-widget-icon-list .elementor-icon-list-item + .elementor-icon-list-item {
+	margin-top: 0.5em;
+}
+
+.elementor-widget-icon-list .elementor-icon-list-item > a {
+	color: inherit;
+}
+
+.elementor-widget-icon-list .elementor-icon-list-item > a:hover {
+	color: var(--fd-accent);
+}
+
+/* 11. Per-design rules -------------------------------------------------- */
+
+/* Clinic: calm and editorial. Paper, a serif with real italics, soft pills. */
+
+.careframe-style-clinic {
+	--cf-footer-bg: var(--fd-accent);
+	--cf-footer-ink: #ffffff;
+}
+
+.careframe-display-fraunces :where(h1, h2, h3) em,
+.careframe-display-fraunces .cf-footer__name em {
+	color: var(--fd-accent);
+	font-style: italic;
+	font-weight: 400;
+}
+
+.careframe-style-clinic blockquote {
+	padding-left: 1.4em;
+	border-left-width: 1px;
+	border-left-color: var(--fd-ink);
+	font-family: var(--fd-font-display);
+	font-size: 1.4em;
+	font-style: italic;
+	line-height: 1.35;
+}
+
+.careframe-style-clinic blockquote cite {
+	font-family: var(--fd-font-body);
+}
+
+.careframe-style-clinic .cf-pagehead__title::after {
+	content: "";
+	display: block;
+	width: 2.75rem;
+	height: 1px;
+	margin-top: 1.5rem;
+	background: var(--fd-ink);
+}
+
+/* Human services: civic and plain. A rule above the header, square marks, links you cannot miss. */
+
+.careframe-style-human-services {
+	--cf-footer-rule: var(--fd-highlight);
+}
+
+.careframe-style-human-services .cf-header {
+	border-top: 6px solid var(--fd-accent);
+	border-bottom-color: var(--fd-ink);
+}
+
+.careframe-style-human-services .cf-noticebar {
+	--fd-focus: var(--fd-ink);
+	background: var(--fd-highlight);
+	color: var(--fd-ink);
+}
+
+.careframe-style-human-services .cf-brand__name {
+	font-size: 1.3rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.careframe-style-human-services .cf-menu a {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.careframe-style-human-services .cf-menu .current-menu-item > a,
+.careframe-style-human-services .cf-menu .current_page_item > a,
+.careframe-style-human-services .cf-menu .current-menu-ancestor > a,
+.careframe-style-human-services .cf-menu .current_page_ancestor > a {
+	text-decoration-thickness: 4px;
+	text-underline-offset: 0.55em;
+}
+
+.careframe-style-human-services .cf-pagehead__title::after {
+	content: "";
+	display: block;
+	width: 4rem;
+	height: 6px;
+	margin-top: 1.1rem;
+	background: var(--fd-highlight);
+}
+
+.careframe-style-human-services blockquote {
+	padding: 1.1em 1.25em;
+	border-left-width: 6px;
+	background: var(--fd-accent-soft);
+	font-size: 1.1em;
+}
+
+.careframe-style-human-services .entry-content a,
+.careframe-style-human-services .cf-entry__more a {
+	text-decoration-thickness: 0.1em;
+}
+
+.careframe-style-human-services .entry-content a:hover,
+.careframe-style-human-services .cf-entry__more a:hover {
+	text-decoration-thickness: 0.2em;
+}
+
+/* Local services: confident trade. Wide heavy caps, hard corners, the phone number up front. */
+
+.careframe-style-local-services {
+	--cf-footer-rule: var(--fd-accent);
+}
+
+.careframe-style-local-services .cf-header {
+	border-bottom: 3px solid var(--fd-ink);
+}
+
+.careframe-style-local-services .cf-noticebar {
+	background: var(--fd-accent);
+	color: var(--fd-accent-ink);
+	font-weight: 600;
+}
+
+.careframe-style-local-services .cf-brand__name {
+	font-size: 1.1rem;
+	font-weight: 800;
+	font-stretch: 112%;
+	letter-spacing: 0.005em;
+	text-transform: uppercase;
+}
+
+.careframe-style-local-services .cf-menu a {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.careframe-style-local-services .cf-menu {
+	column-gap: 1.15rem;
+}
+
+.careframe-style-local-services .cf-menu .sub-menu a {
+	font-size: 0.95rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.careframe-style-local-services .cf-header__phone {
+	font-family: var(--fd-font-display);
+	font-size: 1.125rem;
+	font-weight: 800;
+	font-stretch: 106%;
+}
+
+.careframe-style-local-services .cf-btn,
+.careframe-style-local-services .elementor-button {
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+.careframe-style-local-services .cf-pagehead__title::before {
+	content: "";
+	display: block;
+	width: 3.25rem;
+	height: 8px;
+	margin-bottom: 1.25rem;
+	background: var(--fd-accent);
+	transform: skewX(-24deg);
+	transform-origin: bottom left;
+}
+
+.careframe-style-local-services blockquote {
+	padding: 0.1em 0 0.1em 1.1em;
+	border-left: 8px solid var(--fd-highlight);
+	font-family: var(--fd-font-display);
+	font-size: 1.3em;
+	font-weight: 700;
+	font-stretch: 106%;
+	line-height: 1.25;
+}
+
+.careframe-style-local-services blockquote cite {
+	font-family: var(--fd-font-body);
+	font-weight: 400;
+}
+
+.careframe-style-local-services .cf-footer__name {
+	text-transform: uppercase;
+}
+
+.careframe-style-local-services .cf-footer__phone {
+	font-family: var(--fd-font-display);
+	font-size: 1.5rem;
+	font-weight: 800;
+	font-stretch: 106%;
+}
+
+.careframe-style-local-services .cf-footer__phone a {
+	color: var(--fd-highlight);
+	text-decoration: none;
+}
+
+/* 12. WordPress classes, motion, print --------------------------------- */
+
+.alignleft {
+	float: left;
+	margin: 0.3em 1.5em 1em 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0.3em 0 1em 1.5em;
+}
+
+.aligncenter {
+	display: block;
+	margin-inline: auto;
+}
+
+.wp-caption {
+	max-width: 100%;
+}
+
+.gallery-caption,
+.bypostauthor,
+.sticky {
+	display: block;
+}
+
+.sticky .cf-entry__title::before {
+	content: "★";
+	margin-right: 0.4em;
+	color: var(--fd-accent);
+	font-size: 0.7em;
+	vertical-align: 0.15em;
+}
+
+@media (max-width: 30em) {
+	.alignleft,
+	.alignright {
+		float: none;
+		margin-inline: 0;
+	}
+
+	.cf-search__row {
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+@media print {
+	.cf-noticebar,
+	.cf-menu-toggle,
+	.cf-header__panel,
+	.cf-skip,
+	.cf-comments,
+	.cf-footer__nav {
+		display: none !important;
+	}
+
+	body {
+		background: #fff;
+		color: #000;
+	}
+
+	.cf-footer {
+		margin-top: 2rem;
+		border-top: 1px solid #000;
+		background: none;
+		color: #000;
+	}
+
+	a {
+		color: inherit;
+	}
+}

@@ -1,0 +1,53 @@
+{
+	"clinic": {
+		"label": "Clinic",
+		"tokens": {
+			"bg": "#f8f5ef",
+			"surface": "#ffffff",
+			"ink": "#1d2a2a",
+			"muted": "#536262",
+			"line": "#dcd6c9",
+			"accent": "#1f5c55",
+			"accent_ink": "#ffffff",
+			"accent_soft": "#e3eeea",
+			"highlight": "#e9b872",
+			"radius": "14px"
+		},
+		"fonts": { "display": "fraunces", "body": "figtree" },
+		"art": "clinic"
+	},
+	"human-services": {
+		"label": "Human services",
+		"tokens": {
+			"bg": "#ffffff",
+			"surface": "#ffffff",
+			"ink": "#14213d",
+			"muted": "#4a5568",
+			"line": "#cfd6e0",
+			"accent": "#1b4f9c",
+			"accent_ink": "#ffffff",
+			"accent_soft": "#e8eff9",
+			"highlight": "#f2a900",
+			"radius": "6px"
+		},
+		"fonts": { "display": "atkinson", "body": "atkinson" },
+		"art": "human-services"
+	},
+	"local-services": {
+		"label": "Local services",
+		"tokens": {
+			"bg": "#ffffff",
+			"surface": "#ffffff",
+			"ink": "#111418",
+			"muted": "#4b5563",
+			"line": "#d4d8de",
+			"accent": "#c2410c",
+			"accent_ink": "#ffffff",
+			"accent_soft": "#fdeee4",
+			"highlight": "#ffd43b",
+			"radius": "4px"
+		},
+		"fonts": { "display": "archivo", "body": "work-sans" },
+		"art": "local-services"
+	}
+}

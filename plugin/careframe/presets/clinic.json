@@ -1,0 +1,1317 @@
+{
+  "meta": {
+    "order": 10,
+    "name": "Clinic or group practice",
+    "sample": "Juniper Row Psychiatry",
+    "description": "For practices with several providers: a directory people can filter by state, insurance and specialty, a router that sends each visitor to the right scheduling page, and intake forms that keep health details out of email.",
+    "includes": [
+      "10 pages, including a provider directory and a guided \"Get started\" page",
+      "8 sample providers, 5 services, 3 forms",
+      "Routing by state, insurance and age group",
+      "Booking calendar, external scheduling links and request forms, per provider"
+    ]
+  },
+  "design": {
+    "tokens": {
+      "bg": "#f8f5ef",
+      "surface": "#ffffff",
+      "ink": "#1d2a2a",
+      "muted": "#536262",
+      "line": "#dcd6c9",
+      "accent": "#1f5c55",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#e3eeea",
+      "highlight": "#e9b872",
+      "radius": "14px"
+    },
+    "fonts": {
+      "display": "fraunces",
+      "body": "figtree"
+    },
+    "art": "clinic",
+    "header_cta": {
+      "label": "Get started",
+      "page": "get-started"
+    }
+  },
+  "notice": "In crisis? Call or text <a href=\"tel:988\">988</a>, any time. This website is not monitored for emergencies.",
+  "terminology": {
+    "provider_singular": "Provider",
+    "provider_plural": "Providers",
+    "specialty_singular": "Specialty",
+    "specialty_plural": "Specialties",
+    "coverage_singular": "Insurance",
+    "coverage_plural": "Insurance accepted",
+    "area_singular": "State",
+    "area_plural": "Licensed in",
+    "audience_singular": "Age group",
+    "audience_plural": "Age groups",
+    "service_singular": "Service",
+    "service_plural": "Services",
+    "accepting_yes": "Accepting new patients",
+    "accepting_waitlist": "Waitlist open",
+    "accepting_no": "Not accepting new patients",
+    "accepting_filter": "Accepting new patients only",
+    "search_placeholder": "Name, specialty or state",
+    "book_cta": "Book an appointment",
+    "profile_cta": "View profile",
+    "request_cta": "Request an appointment",
+    "directory_slug": "providers",
+    "service_slug": "services"
+  },
+  "settings": {
+    "business_name": "Juniper Row Psychiatry",
+    "phone": "(410) 555-0142",
+    "email": "hello@example.org",
+    "address": "120 Sample Street, Suite 4\nBaltimore, MD 21201",
+    "hours": {
+      "mon": "08:00-18:00",
+      "tue": "08:00-18:00",
+      "wed": "08:00-18:00",
+      "thu": "08:00-19:00",
+      "fri": "08:00-16:00",
+      "sat": "",
+      "sun": ""
+    },
+    "booking_step": 30,
+    "booking_min_notice_hours": 24,
+    "booking_max_days": 45,
+    "booking_reminder_hours": 24
+  },
+  "roles": {
+    "directory": "providers",
+    "book": "book",
+    "contact": "contact"
+  },
+  "terms": {
+    "specialty": [
+      "Anxiety",
+      "Depression",
+      "ADHD",
+      "Bipolar disorder",
+      "Trauma and PTSD",
+      "OCD",
+      "Perinatal mental health",
+      "Sleep",
+      "Substance use"
+    ],
+    "coverage": [
+      "Aetna",
+      "Cigna",
+      "BlueCross BlueShield",
+      "Medicare",
+      "Self-pay"
+    ],
+    "area": [
+      "Maryland",
+      "Virginia",
+      "Pennsylvania",
+      "Delaware"
+    ],
+    "audience": [
+      "Children (6–12)",
+      "Teens (13–17)",
+      "Adults (18–64)",
+      "Older adults (65+)"
+    ]
+  },
+  "services": [
+    {
+      "key": "psychiatric-evaluation",
+      "title": "Psychiatric evaluation",
+      "excerpt": "A first visit to understand what is going on, review your history and agree on a plan.",
+      "content": "<p>Your first appointment is a conversation. Your provider asks about what brought you in, your health history, and what you want to change. You leave with a working diagnosis where one applies, and a plan you helped write.</p><p>Bring a list of current medications and, if you have them, records from previous care.</p>",
+      "duration": 60,
+      "buffer": 15,
+      "price_note": "Covered by most plans",
+      "bookable": true,
+      "icon": "user"
+    },
+    {
+      "key": "medication-management",
+      "title": "Medication management",
+      "excerpt": "Follow-up visits to check how a medication is working and adjust it when it is not.",
+      "content": "<p>Follow-up visits are shorter. You and your provider review how you have been feeling, any side effects, and whether the dose or the medication itself should change.</p>",
+      "duration": 30,
+      "buffer": 10,
+      "price_note": "Covered by most plans",
+      "bookable": true,
+      "icon": "heart"
+    },
+    {
+      "key": "therapy",
+      "title": "Therapy",
+      "excerpt": "Weekly or fortnightly sessions with a licensed therapist, on video.",
+      "content": "<p>Our therapists work with cognitive behavioural therapy, acceptance and commitment therapy and trauma-focused approaches. Sessions are 50 minutes.</p>",
+      "duration": 50,
+      "buffer": 10,
+      "price_note": "Covered by most plans",
+      "bookable": true,
+      "icon": "chat"
+    },
+    {
+      "key": "adhd-assessment",
+      "title": "ADHD assessment",
+      "excerpt": "A structured assessment for teens and adults, with a written summary.",
+      "content": "<p>The assessment combines a clinical interview, rating scales completed by you and, where possible, by someone who knows you well. You receive a written summary and recommendations.</p>",
+      "duration": 90,
+      "buffer": 15,
+      "price_note": "Self-pay; superbill provided",
+      "bookable": true,
+      "icon": "file"
+    },
+    {
+      "key": "intro-call",
+      "title": "Free intro call",
+      "excerpt": "Fifteen minutes to ask questions and find out whether we are the right fit.",
+      "content": "<p>A short video or phone call with our intake coordinator. No clinical advice is given on this call.</p>",
+      "duration": 15,
+      "buffer": 5,
+      "price_note": "No charge",
+      "bookable": true,
+      "icon": "phone"
+    }
+  ],
+  "providers": [
+    {
+      "key": "maren-okafor",
+      "name": "Maren Okafor",
+      "credentials": "MD",
+      "role": "Psychiatrist, Medical Director",
+      "languages": "English",
+      "modes": [
+        "online",
+        "in_person"
+      ],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": [
+        "psychiatric-evaluation",
+        "medication-management"
+      ],
+      "hours": {
+        "mon": "09:00-12:00, 13:00-17:00",
+        "tue": "09:00-12:00, 13:00-17:00",
+        "thu": "10:00-18:00"
+      },
+      "bio": "<p>Dr. Okafor trained in adult psychiatry and has spent most of her career treating mood and anxiety disorders. She prefers the smallest effective change: one adjustment at a time, reviewed together at the next visit.</p><p>She sees patients on video and, on Thursdays, in the Baltimore office.</p>",
+      "terms": {
+        "specialty": [
+          "Anxiety",
+          "Depression",
+          "Bipolar disorder"
+        ],
+        "coverage": [
+          "Aetna",
+          "Cigna",
+          "BlueCross BlueShield",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Virginia"
+        ],
+        "audience": [
+          "Adults (18–64)",
+          "Older adults (65+)"
+        ]
+      }
+    },
+    {
+      "key": "tomasz-whitlock",
+      "name": "Tomasz Whitlock",
+      "credentials": "PMHNP-BC",
+      "role": "Psychiatric Nurse Practitioner",
+      "languages": "English, Polish",
+      "modes": [
+        "online"
+      ],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": [
+        "psychiatric-evaluation",
+        "medication-management",
+        "adhd-assessment"
+      ],
+      "hours": {
+        "mon": "12:00-19:00",
+        "wed": "09:00-17:00",
+        "fri": "08:00-14:00"
+      },
+      "bio": "<p>Tomasz works with adults and older teens, with a particular interest in ADHD that was missed in childhood. Before nursing he taught secondary school, which shows in how he explains things.</p>",
+      "terms": {
+        "specialty": [
+          "ADHD",
+          "Anxiety",
+          "Sleep"
+        ],
+        "coverage": [
+          "Aetna",
+          "BlueCross BlueShield",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Pennsylvania",
+          "Delaware"
+        ],
+        "audience": [
+          "Teens (13–17)",
+          "Adults (18–64)"
+        ]
+      }
+    },
+    {
+      "key": "priya-raghunathan",
+      "name": "Priya Raghunathan",
+      "credentials": "MD",
+      "role": "Child and Adolescent Psychiatrist",
+      "languages": "English, Tamil",
+      "modes": [
+        "online"
+      ],
+      "accepting": "waitlist",
+      "booking_mode": "request",
+      "services": [
+        "psychiatric-evaluation",
+        "medication-management"
+      ],
+      "hours": {},
+      "bio": "<p>Dr. Raghunathan sees children and teenagers together with their families. First visits include time with the parent or guardian alone, time with the young person alone, and time together.</p><p>Her waitlist is currently about four weeks.</p>",
+      "terms": {
+        "specialty": [
+          "ADHD",
+          "Anxiety",
+          "OCD",
+          "Depression"
+        ],
+        "coverage": [
+          "Aetna",
+          "Cigna",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Virginia",
+          "Pennsylvania"
+        ],
+        "audience": [
+          "Children (6–12)",
+          "Teens (13–17)"
+        ]
+      }
+    },
+    {
+      "key": "elena-carvalho",
+      "name": "Elena Carvalho",
+      "credentials": "LCSW-C",
+      "role": "Therapist",
+      "languages": "English, Portuguese, Spanish",
+      "modes": [
+        "online"
+      ],
+      "accepting": "yes",
+      "booking_mode": "internal",
+      "services": [
+        "therapy",
+        "intro-call"
+      ],
+      "hours": {
+        "tue": "10:00-18:00",
+        "wed": "10:00-18:00",
+        "thu": "10:00-18:00"
+      },
+      "bio": "<p>Elena offers therapy in English, Portuguese and Spanish. Much of her work is with people adjusting to a move, a loss, or a new diagnosis in the family.</p>",
+      "terms": {
+        "specialty": [
+          "Trauma and PTSD",
+          "Anxiety",
+          "Depression",
+          "Perinatal mental health"
+        ],
+        "coverage": [
+          "Cigna",
+          "BlueCross BlueShield",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Virginia"
+        ],
+        "audience": [
+          "Adults (18–64)"
+        ]
+      }
+    },
+    {
+      "key": "desmond-achebe",
+      "name": "Desmond Achebe",
+      "credentials": "PMHNP-BC",
+      "role": "Psychiatric Nurse Practitioner",
+      "languages": "English",
+      "modes": [
+        "online"
+      ],
+      "accepting": "yes",
+      "booking_mode": "external",
+      "booking_url": "https://example.com/schedule/desmond-achebe",
+      "services": [
+        "psychiatric-evaluation",
+        "medication-management"
+      ],
+      "hours": {},
+      "bio": "<p>Desmond treats adults with mood disorders and co-occurring substance use. He coordinates closely with primary care and, with your permission, with the people supporting your recovery.</p>",
+      "terms": {
+        "specialty": [
+          "Substance use",
+          "Bipolar disorder",
+          "Depression"
+        ],
+        "coverage": [
+          "Aetna",
+          "Cigna",
+          "Medicare",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Delaware"
+        ],
+        "audience": [
+          "Adults (18–64)",
+          "Older adults (65+)"
+        ]
+      }
+    },
+    {
+      "key": "hannah-sorensen",
+      "name": "Hannah Sørensen",
+      "credentials": "PhD",
+      "role": "Clinical Psychologist",
+      "languages": "English, Danish",
+      "modes": [
+        "online",
+        "in_person"
+      ],
+      "accepting": "yes",
+      "booking_mode": "external",
+      "booking_url": "https://example.com/schedule/hannah-sorensen",
+      "services": [
+        "therapy",
+        "adhd-assessment"
+      ],
+      "hours": {},
+      "bio": "<p>Dr. Sørensen specialises in exposure and response prevention for OCD and in assessments for adults who suspect ADHD. She is direct about what the evidence does and does not support.</p>",
+      "terms": {
+        "specialty": [
+          "OCD",
+          "ADHD",
+          "Anxiety"
+        ],
+        "coverage": [
+          "BlueCross BlueShield",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Virginia",
+          "Pennsylvania",
+          "Delaware"
+        ],
+        "audience": [
+          "Teens (13–17)",
+          "Adults (18–64)"
+        ]
+      }
+    },
+    {
+      "key": "luis-ortega",
+      "name": "Luis Ortega",
+      "credentials": "LCPC",
+      "role": "Therapist",
+      "languages": "English, Spanish",
+      "modes": [
+        "online"
+      ],
+      "accepting": "yes",
+      "booking_mode": "external",
+      "booking_url": "https://example.com/schedule/luis-ortega",
+      "services": [
+        "therapy"
+      ],
+      "hours": {},
+      "bio": "<p>Luis works with teenagers and young adults, often around anxiety at school or work and trouble sleeping. Sessions are practical: you leave with something to try before the next one.</p>",
+      "terms": {
+        "specialty": [
+          "Anxiety",
+          "Sleep",
+          "Depression"
+        ],
+        "coverage": [
+          "Aetna",
+          "Cigna",
+          "Self-pay"
+        ],
+        "area": [
+          "Virginia",
+          "Pennsylvania"
+        ],
+        "audience": [
+          "Teens (13–17)",
+          "Adults (18–64)"
+        ]
+      }
+    },
+    {
+      "key": "naomi-feldman",
+      "name": "Naomi Feldman",
+      "credentials": "MD",
+      "role": "Reproductive Psychiatrist",
+      "languages": "English, Hebrew",
+      "modes": [
+        "online"
+      ],
+      "accepting": "no",
+      "booking_mode": "none",
+      "services": [
+        "psychiatric-evaluation",
+        "medication-management"
+      ],
+      "hours": {},
+      "bio": "<p>Dr. Feldman cares for people during pregnancy, after birth and through fertility treatment, including questions about medication while pregnant or breastfeeding. Her practice is full at the moment.</p>",
+      "terms": {
+        "specialty": [
+          "Perinatal mental health",
+          "Depression",
+          "Anxiety"
+        ],
+        "coverage": [
+          "Aetna",
+          "BlueCross BlueShield",
+          "Self-pay"
+        ],
+        "area": [
+          "Maryland",
+          "Virginia"
+        ],
+        "audience": [
+          "Adults (18–64)"
+        ]
+      }
+    }
+  ],
+  "forms": [
+    {
+      "key": "contact",
+      "title": "General question",
+      "schema": {
+        "fields": [
+          {
+            "type": "note",
+            "label": "Please leave health details out of this form",
+            "help": "Use it for scheduling, billing and general questions. For anything about your care, use the new patient form or the patient portal."
+          },
+          {
+            "key": "name",
+            "type": "text",
+            "label": "Your name",
+            "required": true,
+            "sensitive": false,
+            "width": "half",
+            "role": "name",
+            "crm": true
+          },
+          {
+            "key": "email",
+            "type": "email",
+            "label": "Email",
+            "required": true,
+            "sensitive": false,
+            "width": "half",
+            "role": "email",
+            "crm": true
+          },
+          {
+            "key": "phone",
+            "type": "tel",
+            "label": "Phone",
+            "sensitive": false,
+            "width": "half",
+            "role": "phone",
+            "crm": true
+          },
+          {
+            "key": "topic",
+            "type": "select",
+            "label": "What is this about?",
+            "required": true,
+            "sensitive": false,
+            "width": "half",
+            "crm": true,
+            "options": [
+              "Scheduling",
+              "Billing or insurance",
+              "Records request",
+              "Working with us",
+              "Something else"
+            ]
+          },
+          {
+            "key": "message",
+            "type": "textarea",
+            "label": "Message",
+            "required": true,
+            "sensitive": true
+          }
+        ],
+        "settings": {
+          "submit_label": "Send message",
+          "success_title": "Message received",
+          "success_message": "We reply within one business day. If this is urgent, please call the office.",
+          "confirmation": true,
+          "crm": true,
+          "statuses": [
+            "New",
+            "Replied",
+            "Closed"
+          ]
+        }
+      }
+    },
+    {
+      "key": "new-patient",
+      "title": "New patient inquiry",
+      "schema": {
+        "fields": [
+          {
+            "type": "step",
+            "label": "About you"
+          },
+          {
+            "key": "for_whom",
+            "type": "radio",
+            "label": "Who is this inquiry for?",
+            "required": true,
+            "sensitive": false,
+            "options": [
+              "Myself",
+              "My child",
+              "Someone else I support"
+            ]
+          },
+          {
+            "key": "name",
+            "type": "text",
+            "label": "Your name",
+            "required": true,
+            "sensitive": true,
+            "width": "half",
+            "role": "name"
+          },
+          {
+            "key": "patient_name",
+            "type": "text",
+            "label": "Patient's name",
+            "required": true,
+            "sensitive": true,
+            "width": "half",
+            "show_if": {
+              "field": "for_whom",
+              "op": "is_not",
+              "value": "Myself"
+            }
+          },
+          {
+            "key": "date_of_birth",
+            "type": "date",
+            "label": "Patient's date of birth",
+            "required": true,
+            "sensitive": true,
+            "width": "half"
+          },
+          {
+            "key": "email",
+            "type": "email",
+            "label": "Email",
+            "required": true,
+            "sensitive": true,
+            "width": "half",
+            "role": "email"
+          },
+          {
+            "key": "phone",
+            "type": "tel",
+            "label": "Phone",
+            "required": true,
+            "sensitive": true,
+            "width": "half",
+            "role": "phone"
+          },
+          {
+            "key": "state",
+            "type": "select",
+            "label": "State where the patient will be during visits",
+            "required": true,
+            "sensitive": false,
+            "width": "half",
+            "crm": true,
+            "options": [
+              "Maryland",
+              "Virginia",
+              "Pennsylvania",
+              "Delaware",
+              "Another state"
+            ]
+          },
+          {
+            "type": "note",
+            "label": "",
+            "help": "We can only see patients who are physically in a state where the provider is licensed.",
+            "show_if": {
+              "field": "state",
+              "op": "is",
+              "value": "Another state"
+            }
+          },
+          {
+            "type": "step",
+            "label": "What you are looking for"
+          },
+          {
+            "key": "looking_for",
+            "type": "checkboxes",
+            "label": "Type of care",
+            "required": true,
+            "sensitive": true,
+            "options": [
+              "Psychiatric evaluation",
+              "Medication management",
+              "Therapy",
+              "ADHD assessment",
+              "Not sure yet"
+            ]
+          },
+          {
+            "key": "concerns",
+            "type": "textarea",
+            "label": "In a few sentences, what would you like help with?",
+            "sensitive": true,
+            "help": "Optional. Share only what you are comfortable sharing."
+          },
+          {
+            "key": "insurance",
+            "type": "select",
+            "label": "How do you plan to pay?",
+            "required": true,
+            "sensitive": false,
+            "options": [
+              "Aetna",
+              "Cigna",
+              "BlueCross BlueShield",
+              "Medicare",
+              "Another plan",
+              "Self-pay"
+            ]
+          },
+          {
+            "key": "member_id",
+            "type": "text",
+            "label": "Member ID",
+            "sensitive": true,
+            "width": "half",
+            "help": "Optional. Lets us check your benefits before we call.",
+            "show_if": {
+              "field": "insurance",
+              "op": "is_not",
+              "value": "Self-pay"
+            }
+          },
+          {
+            "key": "insurance_card",
+            "type": "file",
+            "label": "Photo of your insurance card",
+            "help": "Optional.",
+            "show_if": {
+              "field": "insurance",
+              "op": "is_not",
+              "value": "Self-pay"
+            }
+          },
+          {
+            "type": "step",
+            "label": "How to reach you"
+          },
+          {
+            "key": "contact_method",
+            "type": "radio",
+            "label": "Best way to reach you",
+            "required": true,
+            "sensitive": false,
+            "options": [
+              "Phone call",
+              "Text message",
+              "Email"
+            ]
+          },
+          {
+            "key": "voicemail_ok",
+            "type": "checkbox",
+            "label": "It is fine to leave a voicemail that mentions the practice by name",
+            "sensitive": false
+          },
+          {
+            "key": "best_time",
+            "type": "select",
+            "label": "Best time of day",
+            "sensitive": false,
+            "width": "half",
+            "options": [
+              "Morning",
+              "Afternoon",
+              "Early evening",
+              "Any time"
+            ]
+          }
+        ],
+        "settings": {
+          "submit_label": "Send inquiry",
+          "success_title": "Thank you. Your inquiry is with our intake team.",
+          "success_message": "We will contact you within two business days to talk through next steps. If your situation becomes urgent before then, call or text 988.",
+          "confirmation": true,
+          "consent_text": "I understand this form does not create a provider-patient relationship and is not for emergencies.",
+          "crm": false,
+          "statuses": [
+            "New",
+            "Contacted",
+            "Benefits check",
+            "Scheduled",
+            "Waitlist",
+            "Closed"
+          ]
+        }
+      }
+    },
+    {
+      "key": "appointment-request",
+      "title": "Appointment request",
+      "schema": {
+        "fields": [
+          {
+            "key": "provider",
+            "type": "text",
+            "label": "Provider",
+            "sensitive": false
+          },
+          {
+            "key": "name",
+            "type": "text",
+            "label": "Your name",
+            "required": true,
+            "sensitive": true,
+            "role": "name"
+          },
+          {
+            "key": "email",
+            "type": "email",
+            "label": "Email",
+            "required": true,
+            "sensitive": true,
+            "width": "half",
+            "role": "email"
+          },
+          {
+            "key": "phone",
+            "type": "tel",
+            "label": "Phone",
+            "required": true,
+            "sensitive": true,
+            "width": "half",
+            "role": "phone"
+          },
+          {
+            "key": "days",
+            "type": "checkboxes",
+            "label": "Days that usually work",
+            "sensitive": false,
+            "options": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ]
+          },
+          {
+            "key": "notes",
+            "type": "textarea",
+            "label": "Anything we should know?",
+            "sensitive": true
+          }
+        ],
+        "settings": {
+          "submit_label": "Request appointment",
+          "success_title": "Request received",
+          "success_message": "We will call or email you to offer a time.",
+          "crm": false,
+          "statuses": [
+            "New",
+            "Offered a time",
+            "Scheduled",
+            "Closed"
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "steps": [
+      {
+        "filter": "area",
+        "question": "Which state will you be in during your visits?",
+        "help": "A provider must be licensed in the state where you are physically located at the time of the visit."
+      },
+      {
+        "filter": "coverage",
+        "question": "How do you plan to pay?"
+      },
+      {
+        "filter": "audience",
+        "question": "Who is the appointment for?"
+      }
+    ],
+    "rules": [
+      {
+        "label": "Maryland or Virginia, in-network plan",
+        "when": {
+          "area": [
+            "Maryland",
+            "Virginia"
+          ],
+          "coverage": [
+            "Aetna",
+            "Cigna",
+            "BlueCross BlueShield"
+          ]
+        },
+        "then": {
+          "type": "url",
+          "message": "We are in network for that plan in your state. In-network visits are scheduled on our secure scheduling page, where your benefits are checked before you book.",
+          "url": "https://example.com/schedule/in-network",
+          "button": "Continue to scheduling",
+          "providers": true
+        }
+      },
+      {
+        "label": "Pennsylvania or Delaware, insurance",
+        "when": {
+          "area": [
+            "Pennsylvania",
+            "Delaware"
+          ],
+          "coverage": [
+            "Aetna",
+            "Cigna",
+            "BlueCross BlueShield"
+          ]
+        },
+        "then": {
+          "type": "providers",
+          "message": "We are out of network in that state for now. You can still be seen as a self-pay patient, and we give you a superbill to submit to your plan.",
+          "providers": true
+        }
+      },
+      {
+        "label": "Medicare",
+        "when": {
+          "coverage": [
+            "Medicare"
+          ]
+        },
+        "then": {
+          "type": "url",
+          "message": "Medicare visits are booked by phone, so we can confirm your coverage first.",
+          "page": "contact",
+          "button": "Contact the office",
+          "providers": true
+        }
+      },
+      {
+        "label": "Self-pay",
+        "when": {
+          "coverage": [
+            "Self-pay"
+          ]
+        },
+        "then": {
+          "type": "providers",
+          "message": "Self-pay visits can be booked directly with any provider licensed in your state.",
+          "providers": true
+        }
+      }
+    ],
+    "fallback": {
+      "message": "We could not find a match for those answers. We may not serve your state yet, or the right provider may have a waitlist. Send us a note and we will tell you what is possible.",
+      "button": "Contact us",
+      "page": "contact"
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "slug": "home",
+      "sections": [
+        {
+          "type": "hero",
+          "eyebrow": "Telehealth psychiatry and therapy",
+          "heading": "Care that starts with the right person",
+          "text": "Juniper Row is a group of psychiatrists, nurse practitioners and therapists licensed across four states. Tell us where you are and how you plan to pay, and we will show you who can see you.",
+          "buttons": [
+            {
+              "label": "Get started",
+              "page": "get-started"
+            },
+            {
+              "label": "Meet our providers",
+              "page": "providers"
+            }
+          ],
+          "points": [
+            "Most new patients are seen within two weeks",
+            "In network with Aetna, Cigna and BlueCross BlueShield",
+            "Video visits from anywhere in your state"
+          ],
+          "art": "clinic"
+        },
+        {
+          "type": "router",
+          "tint": true,
+          "eyebrow": "Three questions",
+          "heading": "Find out who can see you",
+          "text": "Licensing and insurance decide which providers are available to you. Answer three questions and skip the guesswork."
+        },
+        {
+          "type": "services",
+          "eyebrow": "What we do",
+          "heading": "Services",
+          "text": "Evaluation, medication and therapy under one roof, so your care team can talk to each other.",
+          "count": 6,
+          "columns": 3,
+          "buttons": [
+            {
+              "label": "All services",
+              "page": "services",
+              "style": "quiet"
+            }
+          ]
+        },
+        {
+          "type": "providers",
+          "tint": true,
+          "eyebrow": "Our team",
+          "heading": "Providers accepting new patients",
+          "count": 4,
+          "columns": 4,
+          "buttons": [
+            {
+              "label": "See the full directory",
+              "page": "providers",
+              "style": "quiet"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "eyebrow": "How it works",
+          "heading": "From first question to first visit",
+          "items": [
+            {
+              "title": "Tell us the basics",
+              "text": "Your state, how you plan to pay and who the visit is for. It takes about a minute."
+            },
+            {
+              "title": "Choose a provider",
+              "text": "Read profiles, compare specialties and pick a time that works, or let our intake team suggest someone."
+            },
+            {
+              "title": "Meet on video",
+              "text": "You get a secure link by email. First visits last about an hour and end with a plan."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Not sure where to begin?",
+          "heading": "Send us a short note and a person will call you",
+          "text": "Our intake team answers within two business days. Your answers are stored encrypted and never sent by email.",
+          "buttons": [
+            {
+              "label": "New patient inquiry",
+              "page": "new-patient"
+            },
+            {
+              "label": "Call (410) 555-0142",
+              "url": "tel:+14105550142",
+              "style": "quiet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "providers",
+      "title": "Providers",
+      "slug": "providers",
+      "sections": [
+        {
+          "type": "directory",
+          "eyebrow": "Our team",
+          "heading": "Find a provider",
+          "text": "Filter by the state you will be in during visits, your insurance, and what you need help with."
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "slug": "our-services",
+      "sections": [
+        {
+          "type": "services",
+          "eyebrow": "What we do",
+          "heading": "Services",
+          "text": "Every service is available by video. Evaluations and follow-ups are also offered in person in Baltimore on Thursdays.",
+          "count": 12,
+          "columns": 3
+        },
+        {
+          "type": "split",
+          "tint": true,
+          "heading": "What a first visit looks like",
+          "text": "You meet your provider for about an hour. There is no test to pass and nothing you need to prepare, beyond a list of your current medications.",
+          "points": [
+            "A conversation, not a checklist",
+            "A plan you agree with before the visit ends",
+            "A follow-up booked before you leave"
+          ],
+          "buttons": [
+            {
+              "label": "Book an appointment",
+              "page": "book"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "insurance",
+      "title": "Insurance and fees",
+      "slug": "insurance",
+      "sections": [
+        {
+          "type": "prose",
+          "tag": "h1",
+          "eyebrow": "Paying for care",
+          "heading": "Insurance and fees",
+          "html": "<p>We are in network with Aetna, Cigna and BlueCross BlueShield in Maryland and Virginia, and with Medicare in Maryland and Delaware. Coverage varies by plan; we check your benefits before your first visit and tell you what you will owe.</p><h2>If we are out of network for you</h2><p>You can be seen as a self-pay patient. We provide a superbill after each visit, which you can submit to your plan for any out-of-network reimbursement it offers.</p><h2>Self-pay rates</h2><ul><li>Psychiatric evaluation, 60 minutes: $350</li><li>Medication management, 30 minutes: $175</li><li>Therapy, 50 minutes: $160</li><li>ADHD assessment with written summary: $650</li></ul><p>Rates shown are sample figures for this demo.</p><h2>Cancellations</h2><p>Please give us 24 hours' notice. Late cancellations and missed visits are billed at half the visit fee, which insurance does not cover.</p>"
+        },
+        {
+          "type": "cta",
+          "heading": "Check who is in network for you",
+          "text": "The router matches your state and plan to the providers who accept it.",
+          "buttons": [
+            {
+              "label": "Get started",
+              "page": "get-started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "get-started",
+      "title": "Get started",
+      "slug": "get-started",
+      "sections": [
+        {
+          "type": "router",
+          "eyebrow": "Get started",
+          "heading": "Three questions to the right next step",
+          "text": "Depending on your state and plan, you will be sent to our scheduling page, shown the providers you can book directly, or asked to call us."
+        },
+        {
+          "type": "faq",
+          "tint": true,
+          "heading": "Before you book",
+          "items": [
+            {
+              "q": "Why does my state matter?",
+              "a": "Providers can only treat patients who are physically located in a state where they hold a licence at the time of the visit. If you travel, tell your provider."
+            },
+            {
+              "q": "What if my plan is not listed?",
+              "a": "Choose \"Not sure, or not listed\". You will see self-pay options, and our team can tell you whether your plan reimburses out-of-network visits."
+            },
+            {
+              "q": "Do you prescribe controlled medications?",
+              "a": "When clinically appropriate and permitted by state and federal rules. This is decided with your provider after an evaluation, never before."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "title": "Book an appointment",
+      "slug": "book",
+      "sections": [
+        {
+          "type": "booking",
+          "tag": "h1",
+          "eyebrow": "Self-pay and returning patients",
+          "heading": "Book an appointment",
+          "text": "Choose a service, a provider and a time. Times are shown in your own timezone."
+        },
+        {
+          "type": "notice",
+          "tone": "info",
+          "title": "Using insurance for the first time with us?",
+          "text": "Start with the three questions on the Get started page so we can check your benefits first."
+        }
+      ]
+    },
+    {
+      "key": "new-patient",
+      "title": "New patient inquiry",
+      "slug": "new-patient",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "New patients",
+          "heading": "Tell us a little, and we will call you",
+          "text": "This takes about three minutes. A member of our intake team reads every inquiry.",
+          "form": "new-patient",
+          "aside": {
+            "heading": "How we protect what you share",
+            "text": "Answers about your health are encrypted before they are saved. Our staff read them only after signing in, and every time someone opens your inquiry it is recorded.\n\nNothing you type here is sent by email."
+          }
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "title": "Questions",
+      "slug": "questions",
+      "sections": [
+        {
+          "type": "faq",
+          "eyebrow": "Common questions",
+          "heading": "Questions",
+          "items": [
+            {
+              "q": "How soon can I be seen?",
+              "a": "Most new patients have a first visit within two weeks. Child and adolescent appointments currently have a wait of about four weeks."
+            },
+            {
+              "q": "Are visits really private on video?",
+              "a": "Visits take place on a telehealth platform built for healthcare. We ask you to join from a private space, and your provider does the same."
+            },
+            {
+              "q": "Can I switch providers?",
+              "a": "Yes. Fit matters. Tell the office and we will help you move to someone else without starting over."
+            },
+            {
+              "q": "How do refills work?",
+              "a": "Request refills through the patient portal at least three business days before you run out. Refills are not handled through this website."
+            },
+            {
+              "q": "What should I do in an emergency?",
+              "a": "Call or text 988 to reach the Suicide and Crisis Lifeline, or call 911. This website and our voicemail are not monitored for emergencies."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "heading": "Still have a question?",
+          "buttons": [
+            {
+              "label": "Contact the office",
+              "page": "contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "slug": "contact",
+      "sections": [
+        {
+          "type": "form",
+          "tag": "h1",
+          "eyebrow": "Contact",
+          "heading": "Talk to the office",
+          "text": "For scheduling, billing and general questions.",
+          "form": "contact",
+          "aside": {
+            "heading": "Office",
+            "info": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "title": "Privacy practices",
+      "slug": "privacy-practices",
+      "sections": [
+        {
+          "type": "prose",
+          "tag": "h1",
+          "heading": "Privacy practices",
+          "html": "<p><em>Sample text. Replace it with your own notice, reviewed by your counsel.</em></p><h2>What this website collects</h2><p>When you send a form or book a visit, the answers are stored on this website. Answers about your health, uploaded documents and booking contact details are encrypted before they are stored.</p><h2>What this website does not do</h2><p>It loads no advertising or analytics trackers, and it does not share your visit with social networks. Notification emails to our staff do not contain your answers.</p><h2>Your choices</h2><p>You can ask us for a copy of what we hold about you from this website, or ask us to delete it, by contacting the office.</p>"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "primary": [
+      {
+        "page": "providers",
+        "label": "Providers"
+      },
+      {
+        "page": "services",
+        "label": "Services"
+      },
+      {
+        "page": "insurance",
+        "label": "Insurance"
+      },
+      {
+        "page": "faq",
+        "label": "Questions"
+      },
+      {
+        "page": "contact",
+        "label": "Contact"
+      }
+    ],
+    "footer": [
+      {
+        "page": "new-patient",
+        "label": "New patient inquiry"
+      },
+      {
+        "page": "book",
+        "label": "Book an appointment"
+      },
+      {
+        "page": "privacy",
+        "label": "Privacy practices"
+      }
+    ]
+  }
+}

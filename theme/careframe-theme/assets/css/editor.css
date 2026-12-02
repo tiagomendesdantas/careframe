@@ -1,0 +1,100 @@
+/*
+ * Editor styles: the classic editor (provider bios) and the block editor show type the way the
+ * site does. The active design's tokens and fonts are injected separately (inc/design.php).
+ */
+body,
+.editor-styles-wrapper {
+	background: var(--fd-bg, #f8f5ef);
+	color: var(--fd-ink, #1d2a2a);
+	font-family: var(--fd-font-body, system-ui, sans-serif);
+	font-size: var(--cf-body-size, 1.0625rem);
+	line-height: var(--cf-body-leading, 1.6);
+}
+
+body.mce-content-body {
+	max-width: 44rem;
+	margin: 1.25rem auto;
+	padding: 0 1.25rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 1.5em 0 0.55em;
+	color: var(--fd-ink, #1d2a2a);
+	font-family: var(--fd-font-display, Georgia, serif);
+	font-weight: var(--cf-display-weight, 500);
+	font-stretch: var(--cf-display-stretch, normal);
+	letter-spacing: var(--cf-display-tracking, -0.02em);
+	line-height: var(--cf-display-leading, 1.1);
+}
+
+h1 {
+	font-size: calc(2.6rem * var(--cf-display-scale, 1));
+}
+
+h2 {
+	font-size: calc(2.1rem * var(--cf-display-scale, 1));
+}
+
+h3 {
+	font-size: calc(1.6rem * var(--cf-display-scale, 1));
+}
+
+h4 {
+	font-size: 1.25rem;
+}
+
+h5 {
+	font-size: 1.0625rem;
+}
+
+h6 {
+	font-family: var(--fd-font-body, system-ui, sans-serif);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: var(--fd-muted, #536262);
+}
+
+p,
+ul,
+ol,
+blockquote,
+table {
+	margin: 0 0 1.15em;
+}
+
+a {
+	color: var(--fd-accent, #1f5c55);
+	text-underline-offset: 0.2em;
+}
+
+blockquote {
+	margin-inline: 0;
+	padding: 0.2em 0 0.2em 1.25em;
+	border-left: 3px solid var(--fd-accent, #1f5c55);
+	font-size: 1.15em;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--fd-line, #dcd6c9);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--fd-radius, 14px);
+}
+
+th,
+td {
+	padding: 0.65em 0.75em;
+	border-bottom: 1px solid var(--fd-line, #dcd6c9);
+	text-align: left;
+}

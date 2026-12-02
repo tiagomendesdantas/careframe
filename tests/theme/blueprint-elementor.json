@@ -1,0 +1,8 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"steps": [
+		{ "step": "activateTheme", "themeFolderName": "careframe-theme" },
+		{ "step": "activatePlugin", "pluginPath": "elementor/elementor.php" }
+	]
+}

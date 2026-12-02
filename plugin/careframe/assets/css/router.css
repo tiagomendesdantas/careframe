@@ -1,0 +1,128 @@
+/* Care Router */
+.fd-router {
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--fd-line);
+	border-radius: calc(var(--fd-radius) * 1.6);
+	background: var(--fd-surface);
+}
+
+.fd-router__heading {
+	margin-bottom: 1rem;
+}
+
+.fd-router__step {
+	margin: 0 0 1.25rem;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.fd-router__step legend {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 0.9rem;
+}
+
+.fd-router__count {
+	display: block;
+	font-size: 0.85em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--fd-muted);
+}
+
+.fd-router__question {
+	display: block;
+	margin-top: 0.2rem;
+	font-family: var(--fd-font-display);
+	font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--fd-ink);
+}
+
+.fd-router__options {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+	gap: 0.55rem;
+}
+
+.fd-option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 48px;
+	padding: 0.6rem 0.9rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-bg);
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fd-option:hover {
+	border-color: var(--fd-muted);
+}
+
+.fd-option input {
+	flex: none;
+	width: 1.15rem;
+	height: 1.15rem;
+	margin: 0;
+	accent-color: var(--fd-accent);
+}
+
+.fd-option:has(input:checked) {
+	border-color: var(--fd-accent);
+	background: var(--fd-accent-soft);
+}
+
+.fd-option:has(input:focus-visible) {
+	outline: 3px solid var(--fd-focus);
+	outline-offset: 2px;
+}
+
+.fd-option--skip {
+	border-style: dashed;
+	color: var(--fd-muted);
+}
+
+.fd-router__nav {
+	display: flex;
+	gap: 0.6rem;
+	justify-content: flex-end;
+}
+
+.fd-router:not(.is-enhanced) .fd-progress {
+	display: none;
+}
+
+.fd-router__result:empty {
+	display: none;
+}
+
+.fd-router__result {
+	margin-top: 1.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--fd-line);
+}
+
+.fd-router__result:focus {
+	outline: none;
+}
+
+.fd-router__outcome > * + * {
+	margin-top: 0.9rem;
+}
+
+.fd-router__message {
+	font-size: 1.1rem;
+}
+
+.fd .fd-router__subhead {
+	margin: 1.5rem 0 0.75rem;
+	font-size: 1.05rem;
+}

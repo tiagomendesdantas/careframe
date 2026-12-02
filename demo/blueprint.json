@@ -1,0 +1,13 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"login": true,
+	"steps": [
+		{ "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/", "timezone_string": "America/New_York" } },
+		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "elementor" }, "options": { "activate": true } },
+		{ "step": "installPlugin", "pluginData": { "resource": "git:directory", "url": "https://github.com/tiagomendesdantas/careframe", "ref": "main", "path": "plugin/careframe" }, "options": { "activate": true, "targetFolderName": "careframe" } },
+		{ "step": "installTheme", "themeData": { "resource": "git:directory", "url": "https://github.com/tiagomendesdantas/careframe", "ref": "main", "path": "theme/careframe-theme" }, "options": { "activate": true, "targetFolderName": "careframe-theme" } },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); delete_option( 'elementor_onboarding_pending' ); update_option( 'elementor_onboarded', true ); Careframe\\Presets\\Presets::apply( 'clinic' ); flush_rewrite_rules();" }
+	]
+}

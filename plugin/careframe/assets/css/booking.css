@@ -1,0 +1,438 @@
+/*
+ * Careframe booking. Uses only the tokens and primitives of base.css.
+ */
+.fd-booking {
+	max-width: 44rem;
+}
+
+.fd-booking__heading {
+	margin-bottom: 1rem;
+	font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+}
+
+.fd-booking__panel {
+	min-height: 6rem;
+}
+
+.fd-booking .fd-booking__step > * + *,
+.fd-booking .fd-booking__calendar > * + *,
+.fd-booking .fd-booking .fd-booking__manage > * + * {
+	margin-top: 1.25rem;
+}
+
+/* The alert region stays in the page so screen readers hear it; it takes no room while empty. */
+.fd-booking .fd-booking__form > .fd-booking__form-error:empty {
+	margin-top: 0;
+}
+
+.fd-booking__step-title {
+	font-size: 1.25rem;
+}
+
+.fd-booking__step-title:focus {
+	outline: none;
+}
+
+.fd-booking__step-title:focus-visible {
+	outline: 3px solid var(--fd-focus);
+	outline-offset: 4px;
+}
+
+.fd-booking__loading {
+	padding: 1.5rem 0;
+}
+
+/* Choices: services and providers */
+.fd-booking__choices,
+.fd-booking__days,
+.fd-booking__times {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fd-booking__choices > li + li {
+	margin-top: 0.6rem;
+}
+
+.fd-booking {
+	container: fd-booking / inline-size;
+}
+
+.fd-booking__choice {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	width: 100%;
+	min-height: 64px;
+	padding: 0.85rem 1rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: calc(var(--fd-radius) * 1.2);
+	background: var(--fd-surface);
+	color: var(--fd-ink);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fd-booking__choice:hover,
+.fd-booking__choice.is-selected {
+	border-color: var(--fd-accent);
+	background: var(--fd-accent-soft);
+}
+
+.fd-booking__choice-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+}
+
+.fd-booking__choice-main strong {
+	font-family: var(--fd-font-display);
+	font-size: 1.05em;
+}
+
+.fd-booking__choice-text {
+	color: var(--fd-muted);
+	font-size: 0.92em;
+}
+
+.fd-booking__choice-meta {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.1rem;
+	color: var(--fd-muted);
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.fd-booking__choice-arrow {
+	display: inline-flex;
+	flex: none;
+	color: var(--fd-muted);
+}
+
+.fd-booking__avatar {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var(--fd-accent-soft);
+	color: var(--fd-accent);
+}
+
+.fd-booking__avatar img,
+.fd-booking__avatar svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.fd-booking__avatar--any {
+	font-size: 1.2rem;
+}
+
+/* Time step */
+.fd-booking__recap-line {
+	font-weight: 600;
+}
+
+.fd-booking__zone {
+	font-size: 0.92em;
+}
+
+.fd-booking__link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--fd-accent);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+	cursor: pointer;
+}
+
+.fd-booking__nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.fd-booking__range {
+	font-weight: 600;
+	text-align: center;
+}
+
+.fd-booking__days {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+	gap: 0.4rem;
+}
+
+.fd-booking__day {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.05rem;
+	width: 100%;
+	min-height: 72px;
+	padding: 0.5rem 0.25rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-surface);
+	color: var(--fd-ink);
+	font: inherit;
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+.fd-booking__day-name,
+.fd-booking__day-month {
+	color: var(--fd-muted);
+	font-size: 0.8em;
+}
+
+.fd-booking__day-number {
+	font-family: var(--fd-font-display);
+	font-size: 1.3em;
+	font-weight: 600;
+}
+
+.fd-booking__day:hover:not([disabled]) {
+	border-color: var(--fd-accent);
+}
+
+.fd-booking__day.is-selected {
+	border-color: var(--fd-accent);
+	background: var(--fd-accent);
+	color: var(--fd-accent-ink);
+}
+
+.fd-booking__day.is-selected .fd-booking__day-name,
+.fd-booking__day.is-selected .fd-booking__day-month {
+	color: inherit;
+}
+
+.fd-booking__day[disabled] {
+	border-style: dashed;
+	background: transparent;
+	color: var(--fd-muted);
+	cursor: not-allowed;
+}
+
+.fd-booking__day[disabled] .fd-booking__day-number {
+	font-weight: 400;
+	text-decoration: line-through;
+}
+
+.fd-booking__times-title {
+	font-size: 1rem;
+}
+
+.fd-booking__times {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+	gap: 0.45rem;
+}
+
+.fd-booking__time {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.45rem 0.5rem;
+	border: 1.5px solid var(--fd-line);
+	border-radius: var(--fd-radius);
+	background: var(--fd-surface);
+	color: var(--fd-ink);
+	font: inherit;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.fd-booking__time:hover {
+	border-color: var(--fd-accent);
+	background: var(--fd-accent);
+	color: var(--fd-accent-ink);
+}
+
+/* Summary list: details step, confirmation, manage page */
+.fd-booking__summary {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+}
+
+.fd-booking__summary > div {
+	display: grid;
+	grid-template-columns: 7rem 1fr;
+	gap: 0.75rem;
+}
+
+.fd-booking__summary dt {
+	color: var(--fd-muted);
+}
+
+.fd-booking__summary dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.fd-booking__summary dd .fd-hint {
+	font-weight: 400;
+}
+
+/* Details form */
+.fd-booking__fields {
+	display: grid;
+	gap: 1rem;
+}
+
+.fd-booking__optional {
+	color: var(--fd-muted);
+	font-weight: 400;
+}
+
+.fd-booking__trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.fd-booking__actions,
+.fd-booking__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 0;
+}
+
+.fd-booking .fd-booking__step > .fd-booking__foot {
+	margin-top: 1.5rem;
+}
+
+/* Confirmation */
+.fd-booking__done-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--fd-ok-soft);
+	color: var(--fd-ok);
+}
+
+/* Manage page */
+.fd-booking--manage {
+	max-width: none;
+	padding: clamp(2rem, 6vw, 4.5rem) 1.25rem;
+}
+
+.fd-booking__manage {
+	max-width: 38rem;
+	margin: 0 auto;
+}
+
+.fd-booking__title {
+	margin: 0;
+	font-family: var(--fd-font-display);
+	font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem);
+	line-height: 1.15;
+}
+
+.fd-booking__state {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.fd-booking__state::before {
+	content: "";
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.fd-booking__state--confirmed,
+.fd-booking__state--completed {
+	color: var(--fd-ok);
+}
+
+.fd-booking__state--pending {
+	color: var(--fd-wait);
+}
+
+.fd-booking__state--cancelled,
+.fd-booking__state--no_show {
+	color: var(--fd-muted);
+}
+
+@container fd-booking (max-width: 30rem) {
+	.fd-booking__choice {
+		flex-wrap: wrap;
+	}
+
+	.fd-booking__choice-main {
+		flex-basis: calc(100% - 2.5rem);
+	}
+
+	.fd-booking__choice-meta {
+		order: 3;
+		flex-basis: 100%;
+		flex-direction: row;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.fd-booking__summary > div {
+		grid-template-columns: 1fr;
+		gap: 0.1rem;
+	}
+
+	.fd-booking__nav {
+		flex-wrap: wrap;
+	}
+
+	.fd-booking__nav .fd-btn {
+		white-space: nowrap;
+	}
+
+	.fd-booking__range {
+		order: -1;
+		flex-basis: 100%;
+		text-align: left;
+	}
+
+	.fd-booking__days {
+		grid-template-columns: repeat(auto-fit, minmax(2.6rem, 1fr));
+		gap: 0.25rem;
+	}
+
+	.fd-booking__day {
+		min-height: 64px;
+		padding: 0.4rem 0.1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fd-booking__choice,
+	.fd-booking__time {
+		transition: none;
+	}
+}
